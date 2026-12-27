@@ -9,9 +9,9 @@
 Assistente inteligente em português para negócios locais, vendas, estudos e criação —
 com a personalidade, as regras e a experiência desenhadas pela Web Wild.
 
-[![Status](https://img.shields.io/badge/status-beta%20%C2%B7%20produto%20final-16a34a?style=for-the-badge)](https://github.com/waissow/w3d)
-[![Ecossistema](https://img.shields.io/badge/ecossistema-Web%20Wild%20%2B%20%C3%81gile%20%2B%20W3D-2563eb?style=for-the-badge)](https://webwild.com.br)
-[![Código](https://img.shields.io/badge/c%C3%B3digo-fonte-privado-111827?style=for-the-badge)](#este-repositório)
+[![Status](https://img.shields.io/badge/status-beta_produto_final-16a34a?style=for-the-badge)](https://github.com/waissow/w3d)
+[![Ecossistema](https://img.shields.io/badge/ecossistema-Web_Wild_Agile_W3D-2563eb?style=for-the-badge)](https://webwild.com.br)
+[![Codigo](https://img.shields.io/badge/codigo-fonte_privado-111827?style=for-the-badge)](#o-que-é-a-w3d)
 
 [Web Wild](https://webwild.com.br) · [Ágile by Web Wild](https://nexcrm.cloud) · [Instagram @webwild.com.br](https://instagram.com/webwild.com.br)
 
@@ -23,7 +23,7 @@ com a personalidade, as regras e a experiência desenhadas pela Web Wild.
 
 ## O que é a W3D
 
-A **W3D** é a inteligência própria da **Web Wild**: um assistente conversacional desenhado, treinado em comportamento e operado pela Web Wild para o contexto real de quem toca um negócio local no Brasil — e de quem estuda e cria.
+A **W3D** é a inteligência própria da **Web Wild**: um assistente conversacional desenhado, moldado em comportamento e operado pela Web Wild para o contexto real de quem toca um negócio local no Brasil — e de quem estuda e cria.
 
 O nome resume o produto:
 
