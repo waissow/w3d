@@ -56,6 +56,7 @@ Este repositório é a vitrine explicativa do produto: como ele funciona, como e
 - [Painel do administrador, aba por aba](#painel-do-administrador-aba-por-aba)
 - [Segurança: ameaça e mitigação, do meu jeito](#segurança-ameaça-e-mitigação-do-meu-jeito)
 - [Cache, timeout e rate limit: os números que eu escolhi](#cache-timeout-e-rate-limit-os-números-que-eu-escolhi)
+- [Capacidade e suportabilidade: começou pequeno, nasceu para escalar](#capacidade-e-suportabilidade-começou-pequeno-nasceu-para-escalar)
 - [Por que o W3D é um sistema complexo, e não uma chamada solta](#por-que-o-w3d-é-um-sistema-complexo-e-não-uma-chamada-solta)
 - [Testes e QA: meu método antes de publicar](#testes-e-qa-meu-método-antes-de-publicar)
 - [Perguntas de dev sênior, respondidas direto](#perguntas-de-dev-sênior-respondidas-direto)
@@ -1747,6 +1748,129 @@ Eu separo três coisas que muita gente mistura:
 Rate limit protege o servidor.
 Cota protege o contrato.
 Misturar os dois pune cliente bom e deixa abusador passar.
+
+---
+
+## Capacidade e suportabilidade: começou pequeno, nasceu para escalar
+
+Eu vou falar a verdade sem diminuir o tamanho do sonho.
+
+Hoje o W3D é um projeto inicial.
+Ele roda leve na minha hospedagem.
+Ele ainda não passou por teste de carga com milhares de pessoas ao mesmo tempo.
+Eu não vou inventar um número bonito só para impressionar no README.
+
+Mas eu também não construí um brinquedo descartável.
+Eu construí a primeira forma de um organismo.
+Pequeno de propósito no começo.
+Ambicioso sem vergonha no desenho.
+
+A diferença é simples: projeto inicial não é projeto fraco.
+Projeto inicial é projeto que sabe exatamente onde está, o que já aguenta, onde aperta e qual é o próximo degrau quando a demanda chegar.
+Eu codifiquei pensando nisso desde o primeiro dia.
+
+### O que já protege o W3D hoje
+
+Eu não deixei a porta aberta para a primeira rajada derrubar tudo.
+O que já existe no código vigente:
+
+| Proteção real | Número que eu escolhi | O que ela segura |
+|---|---:|---|
+| Anti-abuso da API | 60 requisições/hora por IP | Rajada, automação e abuso |
+| Anti-abuso de voz | 180 pedidos/hora por IP | Ligação real sem virar enxurrada |
+| Falas por usuário | 90 por hora | Teto humano razoável |
+| Cota de prompts | Por plano, por dia e por hora | Custo e contrato sob controle |
+| Cota de voz | Caracteres por dia, por plano | Voz não vira custo infinito |
+| Cache de prompts | Briefing igual por 30 dias | Repetição não gera trabalho novo |
+| Cache de voz | Frases curtas por 30 dias | Saudação repetida não é refeita |
+| Orçamento da API | Até 25 segundos somando tentativas | Nada fica pendurado sem fim |
+| Espera da tela | Até 35 segundos, aviso aos 9 | O dev sabe que ainda está montando |
+| Conversa antes do prompt | Não gasta cota de geração | Entender é barato; gerar é o ato caro |
+| Recusa fora do tema | Sem inferência | Pedido errado morre na porta |
+| Gate de assinatura | Antes de gerar e antes da voz | Só dev assinante consome o cérebro |
+
+Isso não é enfeite.
+Isso é suportabilidade desenhada.
+Cada limite separa uma coisa da outra: abuso de uso legítimo, conversa de geração, cache de trabalho novo, contrato de proteção do servidor.
+
+Eu prefiro um sistema que diz "calma, chegou no teto" do que um sistema que aceita tudo, cai feio e some com o cliente no meio do caminho.
+
+### Onde aperta de verdade
+
+Eu conheço os gargalos pelo nome.
+Não escondo nenhum.
+
+**Primeiro gargalo: a hospedagem atual.**
+Hoje eu rodo em hospedagem compartilhada, leve, barata e suficiente para validar o produto com os primeiros devs.
+Compartilhada quer dizer vizinho, limite de processo e teto que não é meu.
+Para nascer, perfeito.
+Para dominar, é só o primeiro degrau.
+
+**Segundo gargalo: a inferência.**
+Gerar prompt técnico de verdade custa tempo e custa processamento.
+Por isso eu criei perfis: Turbo para o direto, Swayable para o equilíbrio, Deep para o profundo, Creative para o ousado e Técnico para a engenharia seca.
+Nem todo pedido merece o cérebro no máximo.
+Quem trata tudo igual paga caro e entrega lento.
+
+**Terceiro gargalo: a voz.**
+Ligação é o recurso mais sensível: escuta, transcrição, resposta curta e fala de volta, tudo em tempo real, com interrupção e anti-eco.
+Por isso a voz tem cota própria, cache de frase curta e limite próprio.
+Voz é experiência premium, não torneira aberta.
+
+**Quarto gargalo: estado e histórico.**
+Hoje o histórico mora no aparelho do dev, leve e rápido.
+Quando a base crescer, conversa, cota e assinatura pedem banco de verdade, com leitura e escrita pensadas para concorrência.
+Eu sei disso.
+Está no desenho, não é surpresa.
+
+### A escada que eu desenhei
+
+Aqui eu falo de visão e projeção.
+Projeção não é medição.
+Meta não é resultado.
+Eu rotulo porque eu respeito quem lê código.
+
+| Fase | Infraestrutura | O que destrava | Projeção de escala |
+|---|---|---|---|
+| 1. Inicial, onde eu estou | Hospedagem leve atual, cache, cotas e rate limit | Validar com os primeiros devs assinantes | Dezenas de devs usando com folga |
+| 2. VPS própria | Servidor dedicado ao ecossistema, PHP e filas sob meu controle | Processo, memória e tempo de resposta previsíveis | Centenas de devs ativos |
+| 3. Filas e cache forte | Fila de geração, cache compartilhado, workers separados | Rajada vira fila organizada, não queda | Centenas a milhares de pedidos/dia com calma |
+| 4. Múltiplos workers | Geração e voz em processos separados, escala horizontal | Um worker ocupado não trava o resto | Milhares de devs na base |
+| 5. CDN e banco robusto | Arquivos estáticos na borda, banco com réplica e backup sério | Site e documentação voando, estado consistente | Base grande sem o servidor suar |
+| 6. Organismo completo | Web Wild, W3D e Ágile em serviços separados e conectados | Cada órgão escala no seu ritmo | Ecossistema, não só uma IA |
+
+Eu não preciso pular para a fase seis amanhã.
+Eu preciso não construir a fase um de um jeito que impeça a fase seis.
+Foi isso que eu evitei: API própria, camada de orquestração separada, cotas, cache versionado, admin com controle e documentação desde cedo.
+
+Quando a demanda apertar, eu não reescrevo o produto.
+Eu troco o degrau embaixo dele.
+
+### Por que eu acredito nessa escala
+
+Porque o W3D não vende "conversa infinita".
+Ele vende um trabalho específico: sair com prompt objetivo, técnico e funcional para site e sistema.
+Trabalho específico escala melhor que faz-tudo.
+Eu consigo prever custo, medir cota, cachear repetição e recusar o que foge do tema antes de gastar qualquer coisa.
+
+E porque ele não está sozinho.
+A Web Wild traz o cliente.
+O W3D projeta.
+A Ágile opera.
+O admin controla.
+A assinatura financia o crescimento.
+Cada assinante novo paga o próximo degrau da escada.
+É assim que um projeto inicial vira empresa sem depender de milagre.
+
+### Minha promessa de engenharia
+
+Eu não vou anunciar capacidade que eu não medi.
+Quando eu fizer teste de carga, eu publico o número medido, o método e o gargalo encontrado.
+Até lá, o que eu afirmo é o que está no código: limites reais, cache real, cotas reais e uma arquitetura que já nasceu separada em camadas.
+
+Começou pequeno de propósito.
+Nasceu para escalar sem pedir desculpa.
+E eu vou subir essa escada degrau por degrau, com dev assinante financiando o próximo nível.
 
 ---
 
