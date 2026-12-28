@@ -55,6 +55,7 @@ Esse repositório aqui é a vitrine do produto. Eu explico como ele funciona, co
 - [Segurança: ameaça e mitigação, do meu jeito](#segurança-ameaça-e-mitigação-do-meu-jeito)
 - [Cache, timeout e rate limit: os números que eu escolhi](#cache-timeout-e-rate-limit-os-números-que-eu-escolhi)
 - [Capacidade e suportabilidade: começou pequeno, nasceu para escalar](#capacidade-e-suportabilidade-começou-pequeno-nasceu-para-escalar)
+- [Arquitetura sênior: por dentro do servidor](#arquitetura-sênior-por-dentro-do-servidor)
 - [Por que o W3D é um sistema complexo, e não uma chamada solta](#por-que-o-w3d-é-um-sistema-complexo-e-não-uma-chamada-solta)
 - [Testes e QA: meu método antes de publicar](#testes-e-qa-meu-método-antes-de-publicar)
 - [Perguntas de dev sênior, respondidas direto](#perguntas-de-dev-sênior-respondidas-direto)
@@ -141,7 +142,7 @@ flowchart TD
 Tem umas decisões aí no meio que fazem diferença de verdade no resultado:
 
 1. **Identidade e recusa fora do tema se resolvem sem inferência.** Perguntou "qual é o seu modelo?"? Ele responde o perfil selecionado e pronto. Pediu algo fora de sites e sistemas? Recusa curta e educada. Nenhum dos dois gasta cota, porque não faz sentido gastar.
-2. **Briefing vago não vira prompt genérico.** Se você digita só "loja de carro", ele não sai gerando qualquer coisa: conversa primeiro. Nome e cidade, o que vende, ação principal, estilo, cores, seções. No máximo duas rodadas — uma só no Turbo — e essa conversa não consome cota de geração.
+2. **Briefing vago não vira prompt genérico.** Se você digita só "loja de carro", ele não sai gerando qualquer coisa: conversa primeiro. Nome e cidade, o que vende, ação principal, estilo, cores, seções. No máximo duas rodadas — uma só no Econômico — e essa conversa não consome cota de geração.
 3. **O pedido digitado manda.** Nicho, estilo, cores e objetivo que você selecionou na interface ficam subordinados ao texto que você escreveu. Deu conflito? O selecionado é ignorado, simples. O nicho nasce automático ("pelo meu pedido") e nome de negócio nunca é inventado. Nunca mesmo.
 4. **Revisão interna antes de entregar.** A saída passa por uma checagem de engenharia antes de chegar em você: nada de genérico, nada de nicho errado, nada de dado que o cliente não deu.
 5. **Fallback honesto.** Se a inferência falhar, o servidor monta um prompt de contingência com o briefing real e o campo `fonte` conta a verdade: `local`. Sem maquiagem.
@@ -195,7 +196,7 @@ Uma família, cinco perfis de inferência. Todos compartilham a mesma base de or
 | Modelo | `id` | Perfil | Quando usar |
 |---|---|---|---|
 | **W3D 3.4 Swayable** | `swayable` | Equilíbrio entre velocidade, profundidade e criatividade | Padrão para a maioria dos projetos |
-| **Turbo** | `swayable-turbo` | Rápido e direto: pergunta o mínimo, decide o resto, entrega enxuto | Briefing já fechado, pressa de verdade |
+| **Econômico** | `swayable-turbo` | Rápido e direto: pergunta o mínimo, decide o resto, entrega enxuto | Briefing já fechado, pressa de verdade |
 | **Deep** | `swayable-deep` | Profundo: negócio, público, objeções e conversão antes de gerar | Projeto estratégico, prompt mais detalhado |
 | **Creative** | `swayable-creative` | Conceito visual ousado e memorável, motion/3D com assinatura | Marca que precisa se destacar |
 | **Técnico** | `swayable-tecnico` | Engenharia primeiro: stack, estados, validação, performance, aceite | Sistema, painel, e-commerce, regra de negócio |
@@ -211,7 +212,7 @@ $modelosPublicos = [
         'extra' => 'Equilíbrio entre velocidade, profundidade e criatividade.',
     ],
     'swayable-turbo' => [
-        'nome' => 'W3D 3.4 Swayable Turbo', 'temp' => 0.35,
+        'nome' => 'W3D 3.4 Swayable Econômico', 'temp' => 0.35,
         'gen_tokens' => 900, 'conversa_tokens' => 180,
         'palavras' => 320, 'rodadas' => 1,
         'extra' => 'Rápido e direto: pergunte o mínimo, decida o resto.',
@@ -589,7 +590,7 @@ Aqui eu fui bem chato, e foi de propósito. Fechado por padrão, aberto só onde
 
 ## Cache, timeout e performance
 
-Eu queria rápido mesmo em hospedagem modesta. E, cara, sem travar a tela do cliente, porque isso me irrita demais.
+Eu queria rápido mesmo num servidor modesto. E, cara, sem travar a tela do cliente, porque isso me irrita demais.
 
 - **Orçamento de tempo** — a geração tem prazo total no servidor, somando todas as tentativas. A tela espera um pouco mais que isso e avisa "ainda montando", em vez de abortar tudo no meio.
 - **Cache de prompts** — briefing normalizado reaproveita resultado. E limpar o cache não zera cota de ninguém, pode ficar tranquilo.
@@ -623,7 +624,7 @@ Eu construí em ciclos curtos e testei como cliente, não só como programador o
 | Login próprio | OAuth Google com PKCE, sessão em todo o domínio, API fechada por sessão e CSRF |
 | Produto | Assinatura com cotas e webhook de pagamento |
 | Conversa | Entender antes de gerar, menu Conversas como expansão da barra, animação armadura |
-| Modelo | Família W3D 3.4 Swayable com perfis Turbo, Deep, Creative e Técnico |
+| Modelo | Família W3D 3.4 Swayable com perfis Econômico, Deep, Creative e Técnico |
 | Voz | Ditado, ligação ao vivo com onda reativa, opções de voz e voz neural |
 | Regra atual | IA só para devs, uso liberado após assinar, gate no servidor |
 | Agora | Documentação pública e API própria documentada como produto |
@@ -637,7 +638,7 @@ Cada versão eu construo fora da produção, testo em celular e desktop do jeito
 Pra tirar o melhor do W3D, o segredo é simples:
 
 - **Briefing bom, prompt bom.** Nome, cidade, o que vende, ação principal, estilo e cores valem mais que qualquer truque.
-- **Escolhe o perfil pela tarefa:** Turbo pra pressa, Deep pra estratégia, Creative pra marca, Técnico pra sistema.
+- **Escolhe o perfil pela tarefa:** Econômico pra pressa, Deep pra estratégia, Creative pra marca, Técnico pra sistema.
 - **Revê antes de construir.** O prompt já vem como engenharia pronta pra uso, mas quem assina o projeto é você. Confere preço, prazo e dado do cliente.
 - **Não cola segredo no briefing.** Senha, chave e dado pessoal de cliente não pertencem a prompt nenhum.
 - **Respeita as cotas.** Conversa é livre dentro do plano; geração conta. Rajada de automação contra a API vira `429` e pode suspender o acesso.
@@ -713,7 +714,7 @@ API é o sistema nervoso.
 
 ### O servidor que eu peguei
 
-Eu coloquei o sistema pra rodar na minha hospedagem, no meu servidor.
+Eu coloquei o sistema pra rodar no meu servidor, do meu jeito.
 Não quis depender de estrutura cara no começo.
 Eu quis provar o produto rodando de verdade, com cliente real usando.
 
@@ -755,7 +756,7 @@ E conversa não gasta cota do cliente.
 **Quarta camada: os modelos.**
 Eu criei a família W3D 3.4 Swayable.
 Cinco perfis com parâmetro real diferente.
-Turbo pra pressa.
+Econômico pra pressa.
 Deep pra estratégia.
 Creative pra marca ousada.
 Técnico pra sistema.
@@ -957,7 +958,7 @@ A orquestração conta as palavras do pedido somadas às respostas do cliente na
 | Perfil | Limiar de palavras (1ª rodada) | Rodadas máximas de conversa |
 |---|---:|---:|
 | Swayable | 13 | 2 |
-| Turbo | 8 | 1 |
+| Econômico | 8 | 1 |
 | Deep | 16 | 2 |
 | Creative | 13 | 2 |
 | Técnico | 13 | 2 |
@@ -975,7 +976,7 @@ Fora isso, gera. Briefing completo nunca é interrogado; dev impaciente nunca fi
 | Entrada | Decisão | Por quê |
 |---|---|---|
 | `loja de carro` | Conversa | 3 palavras, abaixo de qualquer limiar |
-| `Clínica odontológica em Caxias/MA, agendamento e convênios` | Conversa ou geração conforme o perfil | Perto do limiar; Deep pergunta mais, Turbo decide |
+| `Clínica odontológica em Caxias/MA, agendamento e convênios` | Conversa ou geração conforme o perfil | Perto do limiar; Deep pergunta mais, Econômico decide |
 | `Landing page para oficina de bicicletas elétricas em Teresina, revisão com agendamento pelo WhatsApp, tema verde-limão, tabela de preços e galeria` | Geração direta | Briefing completo, muito acima do limiar |
 | `loja de carro, pode gerar` | Geração direta | Pedido explícito encerra a conversa |
 | `qual é o seu modelo?` | Identidade | Resolvido na orquestração, sem cota |
@@ -1003,7 +1004,7 @@ Com `canal: "ligacao"`, a resposta de conversa vira fala: no máximo duas frases
 
 Os cinco perfis compartilham orquestração, guarda de tema, gate e anatomia de prompt. O que muda é parâmetro real de inferência e de comportamento — não é só nome bonito no seletor:
 
-| Parâmetro | Swayable | Turbo | Deep | Creative | Técnico |
+| Parâmetro | Swayable | Econômico | Deep | Creative | Técnico |
 |---|---:|---:|---:|---:|---:|
 | Temperatura | 0,60 | 0,35 | 0,55 | 0,95 | 0,25 |
 | Orçamento de geração | 1400 | 900 | 2200 | 1700 | 1800 |
@@ -1016,23 +1017,23 @@ Os cinco perfis compartilham orquestração, guarda de tema, gate e anatomia de 
 Como eu leio essa tabela, como engenheiro:
 
 - **Temperatura** controla a ousadia. Técnico em 0,25 é quase determinístico: mesma entrada tende à mesma especificação. Creative em 0,95 aceita variar pra fugir do template.
-- **Orçamento de geração** limita o tamanho da saída. Turbo entrega prompt enxuto de propósito; Deep tem fôlego pra detalhar negócio, objeções e conversão.
+- **Orçamento de geração** limita o tamanho da saída. Econômico entrega prompt enxuto de propósito; Deep tem fôlego pra detalhar negócio, objeções e conversão.
 - **Teto de palavras** é instrução de escrita, não só limite técnico: prompt bom é curto o bastante pra ser executado sem ambiguidade.
-- **Limiar e rodadas** definem quanta conversa cada perfil tolera antes de gerar. Deep pergunta mais porque promete profundidade; Turbo pergunta menos porque promete velocidade.
+- **Limiar e rodadas** definem quanta conversa cada perfil tolera antes de gerar. Deep pergunta mais porque promete profundidade; Econômico pergunta menos porque promete velocidade.
 
 ### Escolha, persistência e validação
 
 - A escolha do perfil fica salva no aparelho e volta na próxima visita.
 - O servidor valida o `id` contra lista fechada. Id desconhecido, antigo ou adulterado cai em `swayable` — nunca quebra, nunca vaza.
 - A resposta sempre declara `modelo_publico` e `modelo_id`, pro cliente conferir o que foi usado.
-- Perguntar o modelo responde o perfil selecionado no momento, inclusive Turbo, Deep, Creative ou Técnico.
+- Perguntar o modelo responde o perfil selecionado no momento, inclusive Econômico, Deep, Creative ou Técnico.
 
 ### Qual perfil para qual trabalho
 
 | Trabalho | Perfil recomendado | Motivo |
 |---|---|---|
 | Landing page de loja local | Swayable | Equilíbrio e velocidade |
-| Briefing já fechado com o cliente | Turbo | Decide o resto e entrega enxuto |
+| Briefing já fechado com o cliente | Econômico | Decide o resto e entrega enxuto |
 | Projeto caro, com estratégia comercial | Deep | Público, objeções e conversão antes do layout |
 | Marca que precisa de assinatura visual | Creative | Conceito, motion e 3D com identidade |
 | Painel, e-commerce, sistema com regra | Técnico | Estados, validação, performance e aceite |
@@ -1699,7 +1700,7 @@ Se eu misturo os dois, puno cliente bom e deixo abusador passar. Não faz sentid
 Vou falar a verdade aqui, sem diminuir o tamanho do sonho.
 
 Hoje o W3D é um projeto inicial.
-Roda leve na minha hospedagem, ainda não passou por teste de carga com milhares de pessoas ao mesmo tempo, e eu não vou inventar um número bonito só para impressionar no README.
+Roda leve no servidor da Web Wild, ainda não passou por teste de carga com milhares de pessoas ao mesmo tempo, e eu não vou inventar um número bonito só para impressionar no README.
 
 Mas também não construí um brinquedo descartável, mano.
 Eu construí a primeira forma de um organismo. Pequeno de propósito no começo, ambicioso sem vergonha no desenho.
@@ -1725,7 +1726,7 @@ Olha o que já existe no código vigente:
 | Orçamento da API | Até 25 segundos somando tentativas | Nada fica pendurado sem fim |
 | Espera da tela | Até 35 segundos, aviso aos 9 | O dev sabe que ainda está montando |
 | Conversa antes do prompt | Não gasta cota de geração | Entender é barato; gerar é o ato caro |
-| Recusa fora do tema | Sem inferência | Pedido errado morre na porta |
+| Resposta geral curta | Teto de palavras por perfil | Assistente geral sem custo de geração completa |
 | Gate de assinatura | Antes de gerar e antes da voz | Só dev assinante consome o cérebro |
 
 Isso não é enfeite.
@@ -1737,14 +1738,14 @@ Eu prefiro um sistema que fala "calma, chegou no teto" do que um que aceita tudo
 
 Eu conheço os gargalos pelo nome. Não escondo nenhum.
 
-**Primeiro gargalo: a hospedagem atual.**
-Hoje rodo em hospedagem compartilhada: leve, barata e suficiente para validar o produto com os primeiros devs.
-Compartilhada quer dizer vizinho, limite de processo e um teto que não é meu.
+**Primeiro gargalo: o servidor atual.**
+Hoje rodo num servidor leve da Web Wild: enxuto, barato de manter e suficiente para validar o produto com os primeiros devs.
+Servidor leve quer dizer processo contado, memória contada e um teto que eu respeito.
 Para nascer, perfeito. Para dominar, é só o primeiro degrau.
 
 **Segundo gargalo: a inferência.**
 Gerar prompt técnico de verdade custa tempo e processamento.
-Por isso criei os perfis: Turbo para o direto, Swayable para o equilíbrio, Deep para o profundo, Creative para o ousado e Técnico para a engenharia seca.
+Por isso criei os perfis: Econômico para cortar custo, Swayable para o equilíbrio, Deep para o profundo, Creative para o ousado e Técnico para a engenharia seca.
 Nem todo pedido merece o cérebro no máximo, cara. Quem trata tudo igual paga caro e entrega lento.
 
 **Terceiro gargalo: a voz.**
@@ -1765,7 +1766,7 @@ Eu rotulo porque respeito quem lê código.
 
 | Fase | Infraestrutura | O que destrava | Projeção de escala |
 |---|---|---|---|
-| 1. Inicial, onde eu estou | Hospedagem leve atual, cache, cotas e rate limit | Validar com os primeiros devs assinantes | Dezenas de devs usando com folga |
+| 1. Inicial, onde eu estou | Servidor leve atual, cache, cotas e rate limit | Validar com os primeiros devs assinantes | Dezenas de devs usando com folga |
 | 2. VPS própria | Servidor dedicado ao ecossistema, PHP e filas sob meu controle | Processo, memória e tempo de resposta previsíveis | Centenas de devs ativos |
 | 3. Filas e cache forte | Fila de geração, cache compartilhado, workers separados | Rajada vira fila organizada, não queda | Centenas a milhares de pedidos/dia com calma |
 | 4. Múltiplos workers | Geração e voz em processos separados, escala horizontal | Um worker ocupado não trava o resto | Milhares de devs na base |
@@ -1783,7 +1784,7 @@ Eu troco o degrau embaixo dele.
 
 Porque o W3D não vende "conversa infinita".
 Ele vende um trabalho específico: sair com prompt objetivo, técnico e funcional para site e sistema.
-E trabalho específico escala melhor que faz-tudo, mano. Eu consigo prever custo, medir cota, cachear repetição e recusar o que foge do tema antes de gastar qualquer coisa.
+E trabalho específico escala melhor que faz-tudo, mano. Eu consigo prever custo, medir cota, cachear repetição e responder o geral com teto curto antes de gastar qualquer coisa.
 
 E porque ele não está sozinho.
 A Web Wild traz o cliente.
@@ -1801,6 +1802,184 @@ Até lá, o que eu afirmo é o que está no código: limites reais, cache real, 
 Começou pequeno de propósito.
 Nasceu para escalar sem pedir desculpa.
 E eu vou subir essa escada degrau por degrau, com dev assinante financiando o próximo nível.
+
+---
+
+## Arquitetura sênior: por dentro do servidor
+
+Agora deixa eu falar de sênior para sênior, sem maquiagem.
+
+Muita gente olha um chat e enxerga uma caixinha de texto.
+Eu olho e enxergo um sistema distribuído em miniatura: borda, gateway, autenticação, orquestração, roteamento, contexto, cache, inferência, pós-processamento e observabilidade.
+Se uma dessas camadas for preguiçosa, o produto inteiro paga: em custo, em latência ou em vergonha na frente do cliente.
+
+O W3D foi desenhado camada por camada no servidor da Web Wild.
+Nenhuma camada confia cegamente na anterior.
+Nenhum pedido caro atravessa a porta sem provar quem é, quanto pode gastar e qual perfil vai responder.
+
+### As camadas, uma por uma
+
+```mermaid
+flowchart TD
+    A[Cliente: site, W3D, ligação] --> B[Edge: TLS, arquivos estáticos, cache de borda]
+    B --> C[Gateway da API W3D: método, tamanho, tipo, origem]
+    C --> D[Autenticação e sessão: cookie, CSRF, gate de assinatura]
+    D --> E[Orquestrador: conversa, geral ou geração de prompt]
+    E --> F[Roteador de perfis: Econômico, Swayable, Deep, Creative, Técnico]
+    F --> G[Montador de contexto: truncamento e briefing compacto]
+    G --> H{Cache versionado}
+    H -->|hit| K[Pós-processamento e entrega]
+    H -->|miss| I[Inferência com orçamento de tempo e tokens]
+    I --> J[Validação, revisão interna e fallback]
+    J --> K
+    K --> L[Observabilidade: cota, erro, latência, auditoria]
+```
+
+| Camada | Responsabilidade | Por que ela existe |
+|---|---|---|
+| Edge | TLS, estáticos, compressão, cache de arquivo | O servidor não gasta processo servindo o que a borda entrega |
+| Gateway | Método, tamanho do corpo, content-type, origem | Pedido malformado morre antes de custar qualquer coisa |
+| Autenticação/sessão | Login Google, cookie HttpOnly, CSRF, gate | Só dev assinante consome inferência e voz |
+| Orquestrador | Decide conversa, resposta geral ou geração | Cada caminho tem custo e teto próprios |
+| Roteador de perfis | Temperatura, tokens, contexto, raciocínio | Personalidade é parâmetro, não enfeite de interface |
+| Montador de contexto | Últimas mensagens, truncamento por caractere | Contexto infinito é custo infinito disfarçado |
+| Cache | Hash versionado do pedido normalizado | Repetição não gera trabalho novo |
+| Inferência | Chamada com prazo total e teto de saída | Nada fica pendurado nem estoura o orçamento |
+| Pós-processamento | Validação de formato, revisão, fallback | Resposta quebrada não chega crua no dev |
+| Voz | Escuta, transcrição, resposta curta, fala | Ligação é tempo real, com cota e cache próprios |
+| Observabilidade | Cota, erro, latência, trilha de ação | Sem medir, escalar é chute |
+
+Repara numa coisa, mano: o gate vem antes do cache e antes da inferência.
+Isso é decisão de arquitetura, não detalhe.
+Quem não assina não consome, quem abusa bate no rate limit, e quem repete briefing recebe cache.
+A ordem das camadas é a economia do sistema.
+
+### Ciclo de vida de uma requisição
+
+Vou destrinchar o caminho completo de um `POST /w3d/api.php`, do clique até a resposta:
+
+| Etapa | O que acontece no servidor | Orçamento |
+|---|---|---|
+| 1. Chegada | Método, origem, tamanho e tipo do corpo são conferidos | Milissegundos, sem inferência |
+| 2. Sessão | Cookie é validado e o usuário é identificado | Sem sessão: `401` |
+| 3. Gate | Plano ativo é conferido antes de qualquer gasto | Sem assinatura: `403 assinatura_necessaria` |
+| 4. Rate limit | Janela por IP e por usuário é consultada | Estourou: `429` |
+| 5. Normalização | Texto é limpo, cortado no teto e classificado | Descrição com teto curto de entrada |
+| 6. Rota | Orquestrador escolhe conversa, geral ou geração | Conversa não gasta cota de geração |
+| 7. Perfil | Roteador aplica temperatura, tokens e contexto do modelo | Ver tabela de perfis abaixo |
+| 8. Contexto | Só as últimas mensagens relevantes entram, truncadas | 2 a 6 mensagens, conforme o perfil |
+| 9. Cache | Hash versionado procura resposta equivalente | Hit: entrega sem inferência nova |
+| 10. Inferência | Chamada com prazo somando todas as tentativas | Teto total de 25 segundos na API |
+| 11. Revisão | Formato e completude são conferidos | Prompt sai em blocos, não em texto solto |
+| 12. Entrega | Resposta, cota restante e modelo público voltam | Tela espera até 35s, avisa aos 9s |
+| 13. Registro | Cota, erro e latência são anotados | Observabilidade sem expor segredo |
+
+Esse desenho é o mesmo espírito das grandes plataformas de IA: porta estreita, decisão cedo, gasto só no fim do funil.
+A diferença é o foco. Aqui o funil inteiro existe para um trabalho principal: prompt técnico de site e sistema.
+
+### Contrato da API, como gente grande
+
+API sem contrato é conversa fiada. O contrato do W3D segue regras claras:
+
+- **Versionamento:** o comportamento público evolui por versão do produto, e o cache carrega a versão na chave. Mudou a regra, o cache antigo não contamina a resposta nova.
+- **Compatibilidade:** campo novo entra sem quebrar cliente antigo; campo removido só com aviso e caminho de migração na documentação.
+- **Idempotência:** evento de pagamento repetido não ativa assinatura duas vezes. O webhook reconhece o evento já processado e responde sem duplicar efeito.
+- **Erros estáveis:** código de erro é parte do contrato. `401` sem sessão, `403 assinatura_necessaria` sem plano, `429` no limite, `503` em manutenção. Cliente bom programa contra o código, não contra a frase.
+- **Resposta enxuta:** volta o necessário — tipo da resposta, conteúdo, cota restante e modelo público. Nada de vazar estrutura interna.
+- **Timeout honesto:** a API tem orçamento total de 25 segundos somando tentativas. Retry sem orçamento é só um jeito elegante de travar duas vezes.
+
+```json
+{
+  "tipo": "prompt",
+  "modelo_id": "swayable",
+  "cota_restante": 87,
+  "prompt": "## Objetivo\n...\n## Estrutura\n...\n## Critérios de aceite\n..."
+}
+```
+
+Exemplo ilustrativo do formato, com os campos reais que a API devolve.
+
+### Economia brutal de token, com número
+
+Economia de token não é slogan aqui, é tabela de parâmetro no servidor.
+Cada perfil carrega teto de saída, tamanho de contexto e nível de raciocínio próprios:
+
+| Perfil | Temperatura | Tokens do prompt | Tokens da resposta geral | Contexto | Raciocínio |
+|---|---:|---:|---:|---|---|
+| Econômico | 0,35 | 900 | 180 | 2 mensagens, 120 caracteres cada | Mínimo |
+| Swayable | 0,60 | 1.400 | 260 | 4 mensagens, 220 caracteres cada | Mínimo |
+| Deep | 0,55 | 2.200 | 700 | 6 mensagens, 300 caracteres cada | Alto, orçamento de 2.048 |
+| Creative | 0,95 | 1.700 | 380 | 4 mensagens, 220 caracteres cada | Médio, orçamento de 1.024 |
+| Técnico | 0,25 | 1.800 | 360 | 4 mensagens, 220 caracteres cada | Médio, orçamento de 1.024 |
+
+E o resto do corte acontece antes da inferência:
+
+1. **Entrada com teto.** Descrição longa demais é cortada na porta. Token de entrada também custa, cara.
+2. **Contexto truncado.** Só as últimas mensagens entram, cada uma com teto de caracteres por perfil. Histórico inteiro reenviado é desperdício clássico.
+3. **Resposta geral curta.** Pergunta geral tem teto de palavras por perfil — 90 no Econômico, 160 no Swayable, 350 no Deep. Só alonga quando o dev pede detalhe.
+4. **Cache agressivo.** Briefing repetido e pergunta geral sem contexto voltam do cache versionado por até 30 dias.
+5. **Conversa barata.** Entender o caso antes de gerar não gasta cota de geração. Perguntar é barato; gerar errado é caro.
+6. **Instrução enxuta.** A instrução de sistema é curta e direta. Prompt interno gigante repetido em toda chamada é imposto que eu não pago.
+
+Isso é o que eu chamo de economia brutal: cada token precisa justificar a própria existência.
+
+### Personalidade que flui do modelo
+
+A personalidade do W3D não é uma frase bonita na tela. Ela nasce dos parâmetros de cada perfil:
+
+- **Deep pensa mais.** Orçamento de raciocínio alto, mais contexto, resposta mais completa, análise de negócio, público, objeção e trade-off antes de entregar.
+- **Econômico corta custo de verdade.** Menor teto de saída, contexto mínimo, cache primeiro, uma rodada de conversa e resposta no osso.
+- **Swayable equilibra.** Direto, claro e prestativo, o perfil do dia a dia.
+- **Creative solta.** Temperatura alta, conceito memorável, ideia ousada sem cair em template.
+- **Técnico precisa.** Temperatura baixa, termo exato, estado, validação e critério testável.
+
+E a personalidade geral mudou de patamar: o W3D age como assistente geral, conversa e responde de tudo que um dev precisa no dia a dia.
+Mas a especialidade continua sendo produzir prompt. É o trabalho que ele faz melhor, com conversa antes, anatomia em blocos e revisão interna.
+Assistente geral na conversa, especialista na entrega. Foi assim que eu desenhei.
+
+### Segurança em profundidade
+
+Segurança de verdade é camada, não cadeado único:
+
+| Ameaça | Defesa no servidor |
+|---|---|
+| Sessão roubada | Cookie HttpOnly, Secure, SameSite, expiração e logout que limpa o caminho |
+| CSRF | Token por sessão conferido em toda escrita |
+| Abuso e rajada | Rate limit por IP e por usuário, cota por plano |
+| Corpo gigante | Teto de tamanho e de caracteres por campo na porta |
+| Segredo vazando | Chave fora da pasta pública, permissão restrita, tela só mostra “configurada” |
+| Webhook falso | Token validado, evento idempotente, efeito único |
+| Erro expondo interior | Mensagem genérica para fora, detalhe só no registro interno |
+| Cache envenenado | Chave com hash e versão, gate antes da leitura |
+
+Nenhuma defesa sozinha segura o sistema. Juntas, elas fazem o atacante precisar vencer todas ao mesmo tempo.
+É assim que eu penso segurança: profundidade, não promessa.
+
+### Escala no servidor e a extrapolação honesta
+
+Hoje o W3D roda leve no servidor da Web Wild, com processo contado e orçamento respeitado.
+Isso é a fase inicial, e eu assumo ela sem vergonha.
+
+Agora a extrapolação, rotulada como visão, do jeito que um sênior desenha antes de precisar:
+
+```mermaid
+flowchart LR
+    A[Servidor atual: monolito enxuto] --> B[Fila de geração]
+    B --> C[Workers de inferência separados]
+    C --> D[Cache compartilhado com sharding]
+    D --> E[Streaming de resposta]
+    E --> F[Multi-região com borda perto do dev]
+```
+
+- **Filas:** geração vira trabalho enfileirado com prioridade por plano. Rajada vira espera organizada, não queda.
+- **Workers separados:** inferência e voz em processos próprios, escalando horizontal sem derrubar o site.
+- **Sharding de cache:** cache particionado por hash do briefing, crescendo sem virar gargalo único.
+- **Streaming:** resposta chegando em pedaços, com o dev lendo enquanto o servidor ainda escreve.
+- **Multi-região:** borda e leitura perto do dev, escrita consistente no núcleo.
+
+Nada disso está afirmado como pronto. É o mapa que eu desenhei para quando a demanda chamar.
+A arquitetura atual já separa orquestração, perfil, cache e gate justamente para esse mapa não exigir reescrita.
+Quem constrói pensando na fase seis não precisa demolir a fase um.
 
 ---
 
