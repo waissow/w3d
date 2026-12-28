@@ -8,9 +8,9 @@
 
 **Web Wild cria. Ágile opera. W3D pensa junto.**
 
-O W3D não é um chat genérico com uma caixa de texto. É uma **camada de orquestração de IA construída pela Web Wild**: recebe o briefing de um projeto, conversa para fechar as lacunas, aplica as regras de engenharia da casa e devolve um **prompt técnico, objetivo e funcional** — pronto para colar na ferramenta de construção e gerar o site ou sistema.
+Cara, o W3D não é só mais um chat com uma caixinha de texto no meio da tela. Eu construí ele como uma **camada de orquestração de IA da Web Wild**: você chega com o briefing do projeto, ele conversa contigo pra fechar o que tá faltando, aplica as regras de engenharia que eu defini pra casa e te devolve um **prompt técnico, objetivo e funcional**. Aí é colar na ferramenta de construção e gerar o site ou sistema. Simples assim — por fora, pelo menos.
 
-Este repositório é a vitrine explicativa do produto: como ele funciona, como ele "pensa", qual é a arquitetura, quais são os modelos, a API própria, a voz, a segurança e os limites — do jeito que um dev gosta de ler.
+Esse repositório aqui é a vitrine do produto. Eu explico como ele funciona, como ele "pensa", a arquitetura, os modelos, a API própria, a voz, a segurança e também os limites. Do jeito que dev gosta de ler, sem enrolação de marketing.
 
 [![Usar o W3D](https://img.shields.io/badge/webwild.com.br%2Fw3d-usar-ffb300?style=for-the-badge&labelColor=050505)](https://webwild.com.br/w3d)
 [![Documentação](https://img.shields.io/badge/documenta%C3%A7%C3%A3o-para_devs-ff9500?style=for-the-badge&labelColor=050505)](https://webwild.com.br/w3d/documentacao.php)
@@ -35,7 +35,6 @@ Este repositório é a vitrine explicativa do produto: como ele funciona, como e
 - [API própria do W3D](#api-própria-do-w3d)
 - [Engenharia da camada W3D](#engenharia-da-camada-w3d)
 - [Assinatura, cotas e gate de devs](#assinatura-cotas-e-gate-de-devs)
-- [Painel do administrador](#painel-do-administrador)
 - [Segurança](#segurança)
 - [Cache, timeout e performance](#cache-timeout-e-performance)
 - [Design system e responsividade](#design-system-e-responsividade)
@@ -53,7 +52,6 @@ Este repositório é a vitrine explicativa do produto: como ele funciona, como e
 - [Histórico e chats: como eu guardo a conversa](#histórico-e-chats-como-eu-guardo-a-conversa)
 - [Autenticação e sessão: como eu fechei a porta](#autenticação-e-sessão-como-eu-fechei-a-porta)
 - [Assinatura, cotas e o gate que eu codifiquei](#assinatura-cotas-e-o-gate-que-eu-codifiquei)
-- [Painel do administrador, aba por aba](#painel-do-administrador-aba-por-aba)
 - [Segurança: ameaça e mitigação, do meu jeito](#segurança-ameaça-e-mitigação-do-meu-jeito)
 - [Cache, timeout e rate limit: os números que eu escolhi](#cache-timeout-e-rate-limit-os-números-que-eu-escolhi)
 - [Capacidade e suportabilidade: começou pequeno, nasceu para escalar](#capacidade-e-suportabilidade-começou-pequeno-nasceu-para-escalar)
@@ -67,7 +65,7 @@ Este repositório é a vitrine explicativa do produto: como ele funciona, como e
 
 ## Demonstração visual
 
-A documentação viva do produto, no mesmo design system do site — preto quadriculado, lava contida, Inter delicada e muito respiro:
+Essa é a documentação viva do produto, no mesmo design system do site: preto quadriculado, lava contida, Inter delicada e muito respiro. Eu faço questão desse respiro, viu. Tela apertada cansa a vista e passa cara de coisa feita às pressas.
 
 <p align="center"><img src="w3d-docs-desktop.jpg" alt="Documentação do W3D no desktop: hero lava, índice lateral e diagrama de arquitetura" width="100%"></p>
 
@@ -80,26 +78,27 @@ A documentação viva do produto, no mesmo design system do site — preto quadr
 
 ## A Web Wild como organismo vivo
 
-A Web Wild não é um site com ferramentas soltas: é um **ecossistema conectado**, em que cada parte tem uma função clara e alimenta as outras. A metáfora é de engenharia, não de enfeite — é assim que o produto é desenhado, operado e evoluído.
+Eu não penso na Web Wild como um site com umas ferramentas soltas jogadas do lado. Pra mim é um **ecossistema conectado**, um organismo mesmo: cada parte tem a função dela e uma alimenta a outra. Não é metáfora bonitinha pra enfeitar texto, não. É assim que eu desenho, opero e faço o produto evoluir.
 
 | Órgão | Função no organismo |
 |---|---|
 | **Site** — a presença | A cara pública: coloca a loja no mapa, apresenta planos e showcases, recebe o cliente. |
 | **W3D** — o cérebro | IA só para devs: conversa, entende o projeto e gera o prompt técnico que constrói o próximo site ou sistema. |
 | **Ágile** — a operação | Agendamento e CRM da loja: agenda, clientes e rotina funcionando atrás da vitrine. |
-| **Admin** — o controle | Painel do dono: integrações, notificações, planos e interruptores gerais, separados por abas. |
 | **Assinatura** — a energia | Planos e cotas que sustentam o custo de inferência e liberam o uso da IA para quem assina. |
 | **API e docs** — o sistema nervoso | Endpoints próprios e esta documentação: o contrato que liga cliente, orquestração e modelos com segurança. |
 
-Na prática: **o site atrai, o W3D projeta, a Ágile opera, a assinatura sustenta, o admin controla e a API conecta tudo.** Um organismo só, com cada órgão fazendo o que sabe fazer melhor.
+Na prática funciona assim: **o site atrai, o W3D projeta, a Ágile opera, a assinatura sustenta e a API conecta tudo.** Um organismo só. Cada órgão fazendo o que sabe fazer melhor, sem um querer tomar o lugar do outro.
 
 ---
 
 ## Generalista ou especialista: onde eu escolhi brigar
 
-Eu não construí o W3D para ser mais um assistente que responde qualquer coisa. Os assistentes generalistas mais atualizados do mercado — como ChatGPT e Claude — foram desenhados para abraçar o mundo: texto, código, estudo, imagem, planilha, conversa. Eu respeito esse alcance, mas eu escolhi outra briga: **profundidade num trabalho só**. O W3D é especialista em transformar o briefing de um projeto em prompt técnico para dev construir site e sistema. É só isso — e é exatamente por ser só isso que cada camada dele foi desenhada para esse resultado.
+Olha, eu não construí o W3D pra ser mais um assistente que responde qualquer coisa. Os assistentes generalistas mais atualizados do mercado — tipo ChatGPT e Claude — foram feitos pra abraçar o mundo: texto, código, estudo, imagem, planilha, conversa... tudo. Eu respeito esse alcance, de verdade. Mas eu escolhi outra briga: **profundidade num trabalho só**.
 
-Não é uma disputa de benchmark, e eu não vou fingir que medi superioridade onde não medi. É uma diferença de foco, e foco muda o desenho inteiro do produto:
+O W3D é especialista em transformar o briefing de um projeto em prompt técnico pra dev construir site e sistema. É só isso. E é justamente por ser só isso que cada camada dele foi desenhada pensando nesse resultado.
+
+Não é disputa de benchmark, e eu não vou fingir aqui que medi uma superioridade que eu não medi. É diferença de foco. E foco, mano, muda o desenho inteiro do produto:
 
 | Critério | Assistente generalista | W3D, do jeito que eu construí |
 |---|---|---|
@@ -107,16 +106,16 @@ Não é uma disputa de benchmark, e eu não vou fingir que medi superioridade on
 | **Conversa antes do prompt** | Depende do que você pedir; o rumo é seu. | Eu codifiquei a conversa: briefing vago gera perguntas curtas para fechar nome, objetivo, público e estilo antes de gerar — no máximo duas rodadas. |
 | **Anatomia da saída** | Texto livre, no formato que a conversa tomar. | Prompt com anatomia fixa em blocos: contexto, stack, estrutura, design, motion, responsividade, acessibilidade, SEO, segurança e critérios de aceite testáveis. |
 | **Voz e ligação** | Recurso de conversa por voz dentro do assistente. | Ligação desenhada para o fluxo do produto: falar o briefing, ouvir a pergunta certa, interromper, trocar de voz e receber o resumo do prompt gerado. |
-| **Ecossistema** | Produto isolado, por mais completo que seja. | Órgão de um organismo: o site da Web Wild atrai, o W3D projeta, a Ágile opera o agendamento, o admin controla e a assinatura sustenta. |
+| **Ecossistema** | Produto isolado, por mais completo que seja. | Órgão de um organismo: o site da Web Wild atrai, o W3D projeta, a Ágile opera o agendamento e a assinatura sustenta. |
 | **Acesso** | Conta e plano do próprio serviço. | Login com Google e uso liberado após assinar — porque eu posicionei o W3D como ferramenta de trabalho de dev, não como brinquedo aberto. |
 
-A minha aposta é simples de explicar: quem tenta fazer tudo precisa ser bom em tudo; quem escolhe um trabalho pode ser **obcecado** por ele. Eu sou obcecado pelo momento em que um dev sai daqui com um prompt que constrói de verdade — objetivo, técnico, funcional e sem genérico. É nesse ponto, e só nele, que eu quero o W3D batendo de frente com qualquer gigante.
+Minha aposta é bem simples de explicar: quem tenta fazer tudo precisa ser bom em tudo. Quem escolhe um trabalho só pode ser **obcecado** por ele. E eu sou obcecado pelo momento em que um dev sai daqui com um prompt que constrói de verdade — objetivo, técnico, funcional, sem aquele genérico que serve pra qualquer coisa e não serve pra nada. É nesse ponto, e só nele, que eu quero o W3D batendo de frente com qualquer gigante.
 
 ---
 
 ## Como o W3D pensa
 
-O "pensamento" do W3D é um pipeline de decisão na camada de orquestração — antes, durante e depois da inferência. A maior parte das respostas boas nasce dessas regras, não de sorte:
+O "pensamento" do W3D, no fundo, é um pipeline de decisão que roda na camada de orquestração — antes, durante e depois da inferência. E vou te falar: a maior parte das respostas boas nasce dessas regras. Não é sorte, não.
 
 ```mermaid
 flowchart TD
@@ -139,19 +138,19 @@ flowchart TD
     P --> O
 ```
 
-Decisões que fazem diferença no resultado:
+Tem umas decisões aí no meio que fazem diferença de verdade no resultado:
 
-1. **Identidade e recusa fora do tema são resolvidas sem inferência.** Perguntar "qual é o seu modelo?" responde o perfil selecionado; pedir algo fora de sites e sistemas recebe recusa curta e educada. Nenhum dos dois gasta cota.
-2. **Briefing vago não vira prompt genérico.** "Loja de carro" dispara conversa primeiro: nome e cidade, o que vende, ação principal, estilo, cores e seções. No máximo duas rodadas — uma no Turbo — e a conversa não consome cota de geração.
-3. **O pedido digitado manda.** Nicho, estilo, cores e objetivo selecionados na interface são subordinados ao texto do dev. Em conflito, o selecionado é ignorado. Nicho nasce automático ("pelo meu pedido") e nome nunca é inventado.
-4. **Revisão interna antes de entregar.** A saída passa por uma checagem de engenharia: nada de genérico, nada de nicho errado, nada de dado que o cliente não deu.
-5. **Fallback honesto.** Se a inferência falhar, o servidor monta um prompt de contingência com o briefing real e o campo `fonte` conta a verdade: `local`.
+1. **Identidade e recusa fora do tema se resolvem sem inferência.** Perguntou "qual é o seu modelo?"? Ele responde o perfil selecionado e pronto. Pediu algo fora de sites e sistemas? Recusa curta e educada. Nenhum dos dois gasta cota, porque não faz sentido gastar.
+2. **Briefing vago não vira prompt genérico.** Se você digita só "loja de carro", ele não sai gerando qualquer coisa: conversa primeiro. Nome e cidade, o que vende, ação principal, estilo, cores, seções. No máximo duas rodadas — uma só no Turbo — e essa conversa não consome cota de geração.
+3. **O pedido digitado manda.** Nicho, estilo, cores e objetivo que você selecionou na interface ficam subordinados ao texto que você escreveu. Deu conflito? O selecionado é ignorado, simples. O nicho nasce automático ("pelo meu pedido") e nome de negócio nunca é inventado. Nunca mesmo.
+4. **Revisão interna antes de entregar.** A saída passa por uma checagem de engenharia antes de chegar em você: nada de genérico, nada de nicho errado, nada de dado que o cliente não deu.
+5. **Fallback honesto.** Se a inferência falhar, o servidor monta um prompt de contingência com o briefing real e o campo `fonte` conta a verdade: `local`. Sem maquiagem.
 
 ---
 
 ## Arquitetura
 
-A arquitetura segue o desenho de qualquer produto sério de IA em produção — cliente fino, API fechada, orquestração com as regras do produto e perfis de inferência por tarefa:
+A arquitetura segue o desenho de qualquer produto sério de IA em produção: cliente fino, API fechada, orquestração com as regras do produto e perfis de inferência por tarefa. Nada de reinventar a roda onde ela já funciona bem.
 
 ```mermaid
 flowchart LR
@@ -185,13 +184,13 @@ flowchart LR
 | **Orquestração** | A inteligência do produto: identidade do modelo, regras de conversa, montagem do briefing, guarda de tema, cache, orçamento de tempo e fallback local. |
 | **Modelos** | Família W3D 3.4 Swayable, com perfis de inferência ajustados por tarefa: velocidade, profundidade, criatividade e rigor técnico. |
 
-Detalhes internos de infraestrutura não fazem parte da superfície pública do produto — como em qualquer SaaS, o contrato com o dev é a interface, o comportamento e a documentação.
+Detalhe interno de infraestrutura não faz parte da superfície pública do produto. Como em qualquer SaaS, o contrato com o dev é a interface, o comportamento e a documentação. O resto é bastidor meu.
 
 ---
 
 ## Modelos W3D 3.4
 
-Uma família, cinco perfis de inferência. Todos compartilham a mesma base de orquestração e as mesmas regras de engenharia; o que muda são **parâmetros reais** — temperatura, orçamento de saída, profundidade de raciocínio, rodadas de conversa e teto de palavras do prompt final. A escolha fica salva no aparelho e é validada no servidor por lista fechada: id fora da lista cai no padrão.
+Uma família, cinco perfis de inferência. Todos compartilham a mesma base de orquestração e as mesmas regras de engenharia — o que muda são **parâmetros reais**: temperatura, orçamento de saída, profundidade de raciocínio, rodadas de conversa e teto de palavras do prompt final. A escolha fica salva no aparelho e é validada no servidor por lista fechada. Id fora da lista? Cai no padrão, sem drama.
 
 | Modelo | `id` | Perfil | Quando usar |
 |---|---|---|---|
@@ -201,7 +200,7 @@ Uma família, cinco perfis de inferência. Todos compartilham a mesma base de or
 | **Creative** | `swayable-creative` | Conceito visual ousado e memorável, motion/3D com assinatura | Marca que precisa se destacar |
 | **Técnico** | `swayable-tecnico` | Engenharia primeiro: stack, estados, validação, performance, aceite | Sistema, painel, e-commerce, regra de negócio |
 
-Os parâmetros são código, não marketing — trecho real da tabela de perfis na camada de orquestração (sanitizado):
+E os parâmetros são código, não marketing. Esse aqui é um trecho real da tabela de perfis na camada de orquestração, só sanitizado:
 
 ```php
 $modelosPublicos = [
@@ -246,30 +245,32 @@ if (!isset($modelosPublicos[$modeloId])) $modeloId = 'swayable';
 
 ## Conversa antes do prompt
 
-Ele entende antes de gerar. Briefing curto ou vago não vira prompt genérico: a orquestração detecta o que falta e conversa primeiro, mostrando que entendeu o caso e perguntando o essencial — nome e cidade, o que vende ou atende, qual é a ação principal (WhatsApp, agendar, comprar), estilo, cores e seções obrigatórias.
+Ele entende antes de gerar. Isso pra mim é inegociável.
 
-- **Briefing completo gera direto**, sem interrogatório.
-- **"Pode gerar"** encerra a conversa a qualquer momento e usa o que já foi dito.
-- **O pedido digitado prevalece** sobre nicho, estilo, cores e objetivo selecionados.
+Briefing curto ou vago não vira prompt genérico: a orquestração percebe o que tá faltando e conversa primeiro, mostrando que entendeu o caso e perguntando só o essencial — nome e cidade, o que vende ou atende, qual é a ação principal (WhatsApp, agendar, comprar), estilo, cores e seções obrigatórias. É aquela conversa que um dev bom teria com o cliente antes de sair codando.
+
+- **Briefing completo gera direto**, sem interrogatório. Se você já chegou com tudo fechado, ele não fica te segurando.
+- **"Pode gerar"** encerra a conversa a qualquer momento e usa o que já foi dito. Você manda no ritmo.
+- **O pedido digitado prevalece** sobre nicho, estilo, cores e objetivo selecionados. Sempre.
 - **Fora do tema**, recusa curta resolvida na orquestração, sem gastar inferência nem cota.
-- O contexto persiste na conversa salva e é restaurado ao voltar — o prompt final usa nome, cidade, produtos e objetivo reais do projeto.
+- O contexto persiste na conversa salva e é restaurado quando você volta — o prompt final usa nome, cidade, produtos e objetivo reais do projeto, não chute.
 
 ---
 
 ## Anatomia do prompt
 
-Prompt de engenharia, não texto de marketing. A saída é um prompt único, em pt-BR, objetivo e muito técnico, estruturado em blocos testáveis:
+Prompt de engenharia, não texto de marketing. A saída é um prompt único, em pt-BR, objetivo e muito técnico, montado em blocos que dá pra testar um por um:
 
-1. **Stack e entrega** — tecnologia, arquivos e dependências (só as necessárias).
-2. **Objetivo e conversão** — ação principal, CTA e caminho do visitante.
+1. **Stack e entrega** — tecnologia, arquivos e dependências (só as necessárias, nada de encher linguiça).
+2. **Objetivo e conversão** — ação principal, CTA e o caminho que o visitante faz.
 3. **Estrutura e seções** — hero, catálogo com preços, galeria, depoimentos, endereço/horário/mapa, na ordem do briefing.
 4. **Design system** — paleta, tipografia, respiro, glassmorphism contido, nada com cara de template.
-5. **Motion** — animação suave e com propósito, fluida em celular fraco, respeitando `prefers-reduced-motion`.
+5. **Motion** — animação suave e com propósito, fluida até em celular fraco, respeitando `prefers-reduced-motion`.
 6. **Responsividade** — mobile primeiro, sem overflow, alvos de toque confortáveis.
 7. **SEO local e performance** — título, descrição, dados estruturados, imagens otimizadas, carregamento rápido.
-8. **Validação** — critérios de aceite que dá para testar um por um.
+8. **Validação** — critérios de aceite que dá pra testar um por um, sem achismo.
 
-Exemplo de entrada que gera direto, sem rodada de conversa:
+Um exemplo de entrada que já gera direto, sem rodada de conversa:
 
 ```text
 Landing page para oficina de bicicletas elétricas em Teresina,
@@ -281,31 +282,33 @@ tabela de preços de revisão e galeria de fotos reais.
 
 ## Ligação e voz
 
-Ditar, ligar e interromper falando por cima. O composer tem microfone de ditado (transcrição pt-BR direto para o campo) e o botão **Ligar pra IA**, que abre uma tela de chamada imersiva: escuta contínua, transcrição entrando na conversa e resposta falada com voz neural pt-BR.
+Ditar, ligar e interromper falando por cima. O composer tem microfone de ditado (transcrição pt-BR direto pro campo) e o botão **Ligar pra IA**, que abre uma tela de chamada imersiva: escuta contínua, transcrição entrando na conversa e resposta falada com voz neural pt-BR.
 
-- Na ligação, respostas são **orais e curtas** — no máximo duas frases e uma pergunta, sem listas. O prompt gerado vira um resumo falado; o texto completo fica salvo na conversa.
-- **Interação pela voz:** a onda e o orbe reagem à amplitude real do microfone e da fala da IA.
-- **Falar por cima interrompe na hora**; guarda anti-eco evita a IA ouvir a própria voz.
-- Mutar, interromper e encerrar limpam microfone e analisadores ao sair.
-- **Opções de voz:** Calorosa (padrão), Amigável, Suave, Clara e Leve, com prévia curta e escolha salva. Trocar durante a ligação refala a frase atual na nova voz.
-- Sem suporte do navegador ou sem permissão de microfone, a interface avisa e o texto continua funcionando. A voz tem cota própria de caracteres por dia, por plano.
+- Na ligação, as respostas são **orais e curtas** — no máximo duas frases e uma pergunta, sem listas. Ninguém aguenta ouvir lista sendo lida, né. O prompt gerado vira um resumo falado e o texto completo fica salvo na conversa.
+- **Interação pela voz:** a onda e o orbe reagem à amplitude real do microfone e da fala da IA. Não é animação fake rodando em loop.
+- **Falar por cima interrompe na hora**; e uma guarda anti-eco evita a IA ouvir a própria voz e entrar em parafuso.
+- Mutar, interromper e encerrar limpam microfone e analisadores ao sair. Nada fica aberto esquecido.
+- **Opções de voz:** Calorosa (padrão), Amigável, Suave, Clara e Leve, com prévia curta e escolha salva. Trocou durante a ligação? Ele refala a frase atual na nova voz.
+- Sem suporte do navegador ou sem permissão de microfone, a interface avisa e o texto continua funcionando normalmente. A voz tem cota própria de caracteres por dia, por plano.
 
 ---
 
 ## Histórico e chats
 
-Conversas salvas, gerenciáveis por ícone. As conversas ficam no aparelho e reaparecem ao voltar, com o contexto da fase de conversa restaurado. O menu **Conversas** desce como expansão do menu horizontal — colado na barra, sem tampa e sem vão — com os botões voando e se remontando no encaixe, no espírito da armadura que se monta peça por peça. Em conversa longa, o botão continua acessível sem subir a página inteira.
+Conversas salvas, gerenciáveis por ícone. Elas ficam no aparelho e reaparecem quando você volta, com o contexto da fase de conversa restaurado junto. O menu **Conversas** desce como expansão do menu horizontal — colado na barra, sem tampa e sem vão — com os botões voando e se remontando no encaixe, naquele espírito da armadura que se monta peça por peça. Eu curti demais fazer isso. E em conversa longa, o botão continua acessível sem você precisar subir a página inteira.
 
 - Gerenciar por **ícones SVG animados**: renomear inline, fixar/desafixar, copiar o prompt, apagar com confirmação e apagar todos.
 - **IDs estáveis** por conversa: renomear ou fixar não embaralha o histórico.
-- O prompt gerado persiste junto da conversa — fechar e voltar não perde o trabalho.
-- Limite atual, sem maquiagem: a persistência é **local ao aparelho**. Sincronização entre aparelhos, por conta, está no roteiro e só será anunciada quando existir de verdade.
+- O prompt gerado persiste junto da conversa — fechou e voltou, o trabalho tá lá.
+- Limite atual, sem maquiagem: a persistência é **local ao aparelho**. Sincronização entre aparelhos, por conta, tá no roteiro e só vai ser anunciada quando existir de verdade. Não vou vender o que ainda não fiz.
 
 ---
 
 ## API própria do W3D
 
-O W3D expõe uma **API própria**, no mesmo domínio do produto — o sistema nervoso do ecossistema. É por ela que o cliente web e a ligação conversam com a orquestração e os modelos. Não é uma API pública aberta para terceiros: é a superfície oficial do produto, fechada por sessão, desenhada com as mesmas regras de qualquer API de SaaS sério — autenticação, CSRF, validação de origem, limites de tamanho, rate limit, cotas e códigos de erro previsíveis.
+O W3D tem uma **API própria**, no mesmo domínio do produto — é o sistema nervoso do ecossistema. É por ela que o cliente web e a ligação conversam com a orquestração e os modelos.
+
+Deixa eu ser direto: não é uma API pública aberta pra terceiros. É a superfície oficial do produto, fechada por sessão, desenhada com as mesmas regras de qualquer API de SaaS sério — autenticação, CSRF, validação de origem, limites de tamanho, rate limit, cotas e códigos de erro previsíveis. Fechada, mas bem feita.
 
 ### Fluxo de uma requisição
 
@@ -329,9 +332,9 @@ sequenceDiagram
 
 1. O cliente obtém sessão e token CSRF em `GET /w3d/auth/me.php`.
 2. Chama o endpoint com cookie de sessão, header `X-W3D-CSRF` e corpo JSON.
-3. A API valida método, origem, sessão, CSRF, plano e cotas — nessa ordem, **falhando cedo e barato**.
+3. A API valida método, origem, sessão, CSRF, plano e cotas — nessa ordem, **falhando cedo e barato**. Não faz sentido gastar inferência pra descobrir no fim que a requisição nem podia entrar.
 4. A orquestração resolve identidade, recusa fora do tema, conversa ou geração, com cache e orçamento de tempo.
-5. A resposta volta em JSON (ou áudio, no endpoint de voz), sempre com `ok` e, em erro, `erro` legível.
+5. A resposta volta em JSON (ou áudio, no endpoint de voz), sempre com `ok` e, em erro, um `erro` que dá pra ler e entender.
 
 ### Endpoints
 
@@ -346,7 +349,7 @@ sequenceDiagram
 
 ### Sessão: `GET /w3d/auth/me.php`
 
-Chamável de qualquer página do site, com `credentials: 'same-origin'`. Devolve o estado da sessão sem cache (`Cache-Control: no-store`):
+Dá pra chamar de qualquer página do site, com `credentials: 'same-origin'`. Ele devolve o estado da sessão sem cache (`Cache-Control: no-store`), porque sessão cacheada é dor de cabeça garantida:
 
 ```json
 {
@@ -354,7 +357,6 @@ Chamável de qualquer página do site, com `credentials: 'same-origin'`. Devolve
   "logado": true,
   "usuario": { "nome": "Dev Exemplo", "email": "dev@exemplo.com", "foto": "https://…" },
   "csrf": "token-da-sessao",
-  "admin": false,
   "plano": "pro"
 }
 ```
@@ -363,7 +365,7 @@ Deslogado, `logado` é `false` e `usuario`, `csrf` e `plano` vêm `null`. O toke
 
 ### Geração e conversa: `POST /w3d/api.php`
 
-Um endpoint, três comportamentos, decididos pela orquestração a partir do briefing: **conversa** (falta contexto), **geração** (prompt final) e **recusa/identidade** (resolvidas sem inferência). Corpo JSON de até 8 KB:
+Um endpoint, três comportamentos, e quem decide é a orquestração a partir do briefing: **conversa** (falta contexto), **geração** (prompt final) e **recusa/identidade** (resolvidas sem inferência). O corpo é JSON de até 8 KB:
 
 ```http
 POST /w3d/api.php
@@ -402,7 +404,7 @@ X-W3D-CSRF: token-da-sessao
 | `canal` | string | `ligacao` pede resposta oral curta; qualquer outro valor é texto. |
 | `direto` | boolean | `true` pula a conversa e gera com o que tem. |
 
-Resposta de conversa (não consome cota de geração):
+Resposta de conversa (não consome cota de geração, fica tranquilo):
 
 ```json
 {
@@ -430,11 +432,11 @@ Resposta de geração:
 }
 ```
 
-`fonte` é sempre da família do produto: `w3d` (geração), `w3d-cache` (prompt reaproveitado do cache) ou `local` (fallback de contingência montado no servidor). Fora do tema, a resposta traz `recusado: true` e uma mensagem curta; perguntar o modelo traz `identidade: true`.
+O campo `fonte` é sempre da família do produto: `w3d` (geração), `w3d-cache` (prompt reaproveitado do cache) ou `local` (fallback de contingência montado no servidor). Fora do tema, a resposta traz `recusado: true` e uma mensagem curta; perguntou o modelo, traz `identidade: true`.
 
 ### Voz: `POST /w3d/tts.php`
 
-Recebe texto e voz, devolve áudio WAV (`Content-Type: audio/wav`). O texto é sanitizado no servidor (links e marcação fora) e cortado em até 420 caracteres por fala; frases curtas repetidas vêm do cache. Erros voltam em JSON, no mesmo formato da API.
+Recebe texto e voz, devolve áudio WAV (`Content-Type: audio/wav`). O texto é sanitizado no servidor (link e marcação fora) e cortado em até 420 caracteres por fala; frase curta repetida vem do cache, não precisa sintetizar de novo. Erro volta em JSON, no mesmo formato da API.
 
 ```http
 POST /w3d/tts.php
@@ -444,11 +446,13 @@ X-W3D-CSRF: token-da-sessao
 { "texto": "Oi! Eu sou o W3D. Me conta do projeto.", "voz": "calorosa" }
 ```
 
-Vozes aceitas: `calorosa` (padrão), `amigavel`, `suave`, `clara` e `leve`. Valor fora da lista cai na voz padrão configurada. A cota de voz é em caracteres por dia, por plano, separada da cota de prompts.
+Vozes aceitas: `calorosa` (padrão), `amigavel`, `suave`, `clara` e `leve`. Valor fora da lista cai na voz padrão configurada. E a cota de voz é em caracteres por dia, por plano, separada da cota de prompts.
 
 ### Assinatura e webhook
 
-A página `/w3d/assinatura.php` mostra os planos vigentes (preço e cota vêm do painel do administrador, sem deploy) e leva ao checkout. A ativação automática acontece pelo `POST /w3d/webhook-asaas.php`: o provedor de pagamento chama com token próprio no header, a referência externa da cobrança é o e-mail do assinante, e o servidor ativa o plano por 30 dias em pagamento confirmado/recebido, marca pendente em vencido e desliga em estorno ou cancelamento. O processamento é **idempotente** — o mesmo evento entregue duas vezes não duplica assinatura — e cada evento gera notificação e registro de auditoria no admin.
+A página `/w3d/assinatura.php` mostra os planos vigentes, com preço e cota atualizados, e leva pro checkout. A ativação automática acontece pelo `POST /w3d/webhook-asaas.php`: o provedor de pagamento chama com token próprio no header, a referência externa da cobrança é o e-mail do assinante, e o servidor ativa o plano por 30 dias em pagamento confirmado/recebido, marca pendente em vencido e desliga em estorno ou cancelamento.
+
+O processamento é **idempotente** — o mesmo evento entregue duas vezes não duplica assinatura — e cada evento gera notificação e registro de auditoria. Webhook que duplica cobrança é o tipo de bug que eu não quero nem sonhar.
 
 ### Códigos e erros
 
@@ -476,22 +480,22 @@ A página `/w3d/assinatura.php` mostra os planos vigentes (preço e cota vêm do
 ### Cotas e boas práticas de consumo
 
 - Cota de prompts por dia e por hora, conforme o plano; a resposta de geração informa `cota_restante` quando aplicável.
-- Rate limit anti-abuso por IP, separado da cota do produto. Rajada vira `429`, sem punir o uso normal.
-- Conversa não consome cota — só a geração conta. Briefing completo de primeira é o caminho mais barato.
+- Rate limit anti-abuso por IP, separado da cota do produto. Rajada vira `429`, sem punir quem tá usando normal.
+- Conversa não consome cota — só a geração conta. Chegar com o briefing completo de primeira é o caminho mais barato, pra todo mundo.
 - Cache a seu favor: o mesmo briefing normalizado pode voltar de `w3d-cache`, rápido e sem nova inferência.
-- Trate `429` e `503` com espera e nova tentativa única; nunca repita em loop uma geração que pode ter concluído.
+- Tratou `429` ou `503`? Espera e tenta uma vez de novo. Nunca repita em loop uma geração que pode já ter concluído.
 - Não coloque segredo nenhum no cliente: a API não usa chave no navegador — sessão e CSRF bastam.
 
 ---
 
 ## Engenharia da camada W3D
 
-Trechos reais da camada própria (sanitizados, sem segredos) que mostram como o produto é operado por dentro.
+Aqui vão trechos reais da camada própria, sanitizados e sem segredo, pra você ver como o produto é operado por dentro. Eu prefiro mostrar código a ficar só falando que é bem feito.
 
-**Gate de assinatura no servidor** — a regra "só dev assinante usa" não é um botão escondido; é a porta da API:
+**Gate de assinatura no servidor** — a regra "só dev assinante usa" não é um botão escondido na tela. É a porta da API mesmo:
 
 ```php
-// Gate: só assinante ativo ou admin usa a IA (geração, conversa e ligação).
+// Gate: só assinante ativo usa a IA (geração, conversa e ligação).
 $planoGate = ww_plano_usuario($usuario, null, $state);
 if (($planoGate['plano'] ?? 'gratis') === 'gratis') {
     responder([
@@ -502,12 +506,12 @@ if (($planoGate['plano'] ?? 'gratis') === 'gratis') {
         'plano' => 'gratis',
     ], 403);
 }
-if (!empty($state['settings']['ia_pausada']) && !ww_is_admin($usuario)) {
+if (!empty($state['settings']['ia_pausada'])) {
     responder(['ok' => false, 'erro' => 'A IA está em manutenção rápida.'], 503);
 }
 ```
 
-**Orçamento total de tempo** — a geração tem prazo somando todas as tentativas; a tela espera um pouco mais e avisa "ainda montando" em vez de abortar no meio:
+**Orçamento total de tempo** — a geração tem prazo somando todas as tentativas. A tela espera um pouco mais e avisa "ainda montando", em vez de abortar no meio e te deixar no vácuo:
 
 ```php
 // A tela espera 35s; a API se limita a 25s somando TODAS as tentativas.
@@ -519,7 +523,7 @@ $restante = $prazo - microtime(true);
 $timeout  = max(4, min(14, $restante));
 ```
 
-**Cache de prompts por briefing normalizado** — mesmo briefing, mesmo modelo: resposta pronta, sem nova inferência:
+**Cache de prompts por briefing normalizado** — mesmo briefing, mesmo modelo: resposta pronta, sem pagar inferência de novo:
 
 ```php
 $cacheArq = $cacheDir . '/' . hash('sha256', 'v6|' . $modeloId . '|' . $brief) . '.json';
@@ -532,7 +536,7 @@ if (is_file($cacheArq) && filemtime($cacheArq) > time() - 2592000) { // 30 dias
 }
 ```
 
-**Limites duros na porta** — método, origem, tamanho e tipo validados antes de qualquer trabalho caro:
+**Limites duros na porta** — método, origem, tamanho e tipo validados antes de qualquer trabalho caro. Porta fechada primeiro, conversa depois:
 
 ```php
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
@@ -552,128 +556,112 @@ if (strlen($bruto) > 8192) {
 
 ## Assinatura, cotas e gate de devs
 
-Só para devs. Uso liberado após assinar. Qualquer pessoa pode conhecer a interface, mas geração, conversa e ligação só funcionam com assinatura ativa — a regra é aplicada **no servidor**, não só escondida na tela. Nem cache nem fallback furam o gate.
+Só para devs. Uso liberado após assinar. Qualquer pessoa pode conhecer a interface, mas geração, conversa e ligação só funcionam com assinatura ativa — e a regra é aplicada **no servidor**, não só escondida na tela. Nem cache nem fallback furam o gate. Eu fiz questão disso.
 
 | Estado | O que pode | Resposta da API |
 |---|---|---|
 | Visitante | Ver a interface e a documentação | `401` com links de login e assinatura |
 | Logado, plano Grátis | Conhecer o produto; sem uso da IA | `403 · assinatura_necessaria` |
 | Assinante ativo | Gerar, conversar e ligar, dentro da cota do plano | `200` |
-| Administrador | Uso livre + painel de controle | `200` |
 
-Inferência custa dinheiro de verdade, então o W3D é sustentado por assinatura: é ela que paga a conta da IA e mantém o produto no ar sem depender de anúncio nem de vender dados. O plano Grátis serve para conhecer; o Pro libera geração, conversa e ligação com cota diária de prompts e cota de voz próprias. Preço e cotas vigentes ficam sempre na [página de assinatura](https://webwild.com.br/w3d/assinatura.php) — configurados no painel, sem deploy, e esta documentação não congela número que pode mudar.
+Inferência custa dinheiro de verdade, cara. Então o W3D é sustentado por assinatura: é ela que paga a conta da IA e mantém o produto no ar, sem depender de anúncio nem de vender dado de ninguém. O plano Grátis serve pra conhecer; o Pro libera geração, conversa e ligação, com cota diária de prompts e cota de voz próprias. Preço e cotas vigentes ficam sempre na [página de assinatura](https://webwild.com.br/w3d/assinatura.php) — esta documentação não congela número que pode mudar amanhã.
 
-Pagamento via Pix, cartão ou boleto, sem fidelidade: cancelou, o uso pausa no fim do período pago e a conta volta a só conhecer. Ativação automática pelo webhook de pagamento, no mesmo login Google da assinatura. Administrador não tem cota prática — é a conta do dono operando o próprio produto.
+Pagamento via Pix, cartão ou boleto, sem fidelidade: cancelou, o uso pausa no fim do período pago e a conta volta a só conhecer. A ativação é automática, pelo webhook de pagamento, no mesmo login Google da assinatura.
 
-O login é com conta Google, via **OAuth 2.0 com PKCE (S256)**, `state` e `nonce` validados no servidor. A sessão vive em cookie `HttpOnly`, `Secure` e `SameSite=Lax`, válido em todo o domínio — entrou na home, continua logado no W3D.
-
----
-
-## Painel do administrador
-
-Controle geral, separado por partes. O painel `/admin/` é só do dono, com o mesmo login Google, e qualquer outro login recebe `403`. Organizado em abas — uma parte por vez, sem poluição visual:
-
-- **Visão geral** — prompts do dia, usuários gerando, assinantes ativos, receita do mês, estado da IA e do cache.
-- **IA e modelos** — estado do serviço e dos perfis W3D 3.4.
-- **Assinatura** — nome, preço, cota e visibilidade do plano; assinantes manuais com ativar, renovar, pendente, cancelar e excluir.
-- **Integrações** — credenciais e conexões do produto. Segredo é **write-only**: a tela mostra só "configurada", nunca o valor; campo vazio mantém o atual.
-- **Notificações** — e-mail destino, ligas por evento (novo assinante, pagamento, erro da IA com teto de 1 por hora), envio de teste e caixa de não lidas.
-- **Controle** — pausar a IA para os usuários (admin continua), WhatsApp de vendas e limpeza de cache preservando cotas.
-- **Auditoria** — registro das últimas ações administrativas e eventos de pagamento.
+O login é com conta Google, via **OAuth 2.0 com PKCE (S256)**, `state` e `nonce` validados no servidor. A sessão vive em cookie `HttpOnly`, `Secure` e `SameSite=Lax`, válido em todo o domínio — entrou na home, continua logado no W3D. Sem ficar pedindo login toda hora, que isso irrita qualquer um.
 
 ---
-
 ## Segurança
 
-Fechado por padrão, aberto só onde deve.
+Aqui eu fui bem chato, e foi de propósito. Fechado por padrão, aberto só onde tem que abrir mesmo.
 
 - **Autenticação** — OAuth 2.0 com PKCE (S256), `state` e `nonce` validados; sessão em cookie `HttpOnly`, `Secure`, `SameSite=Lax`, guardada fora da pasta pública.
-- **CSRF** — token por sessão exigido em toda escrita da API e do painel, comparado em tempo constante.
-- **Origem** — chamadas de outra origem são recusadas na porta da API.
-- **Segredos fora do site** — credenciais vivem fora da pasta pública, com permissão restrita, e nunca aparecem em tela, pacote ou resposta. No painel, são write-only.
-- **Gate no servidor** — plano Grátis não gera nem pelo cache nem pelo fallback: a regra de assinatura vale na API, não só no botão.
+- **CSRF** — token por sessão exigido em toda escrita da API, comparado em tempo constante.
+- **Origem** — chamada de outra origem eu recuso logo na porta da API. Nem entra.
+- **Segredos fora do site** — credencial vive fora da pasta pública, com permissão restrita, e nunca aparece em tela, pacote ou resposta. Segredo é write-only, e ponto.
+- **Gate no servidor** — plano Grátis não gera nem pelo cache nem pelo fallback. A regra da assinatura vale na API, não só no botão bonitinho da tela.
 - **Limites duros** — tamanho máximo de corpo, teto por campo, rate limit por IP e cotas por usuário e plano.
-- **Cabeçalhos** — `no-store` onde há sessão, `nosniff`, CSP e proteção contra incorporação no painel.
+- **Cabeçalhos** — `no-store` onde tem sessão, `nosniff`, CSP e proteção contra incorporação.
 - **Webhook autenticado** — token próprio, comparação em tempo constante e processamento idempotente.
-- **Erros genéricos** — a API nunca vaza detalhe interno: mensagem legível para o dev, diagnóstico só no admin.
+- **Erros genéricos** — a API nunca vaza detalhe interno. O dev recebe uma mensagem que dá pra entender, sem eu entregar o mapa da casa junto.
 
 ---
 
 ## Cache, timeout e performance
 
-Rápido em hospedagem modesta, sem travar a tela.
+Eu queria rápido mesmo em hospedagem modesta. E, cara, sem travar a tela do cliente, porque isso me irrita demais.
 
-- **Orçamento de tempo** — a geração tem prazo total no servidor somando todas as tentativas; a tela espera um pouco mais que isso e avisa "ainda montando" em vez de abortar no meio.
-- **Cache de prompts** — briefing normalizado reaproveita resultado; limpar o cache pelo admin não zera cotas.
-- **Cache de voz** — frases curtas repetidas (saudação, prévia) são servidas prontas.
-- **Fallback local** — se a inferência falhar, o servidor monta um prompt de contingência com o briefing real, em vez de devolver erro seco. O campo `fonte` conta a verdade: `local`.
-- **Briefing compacto** — a orquestração resume contexto e corta campo longo antes de inferir: menos entrada, resposta mais rápida e barata.
+- **Orçamento de tempo** — a geração tem prazo total no servidor, somando todas as tentativas. A tela espera um pouco mais que isso e avisa "ainda montando", em vez de abortar tudo no meio.
+- **Cache de prompts** — briefing normalizado reaproveita resultado. E limpar o cache não zera cota de ninguém, pode ficar tranquilo.
+- **Cache de voz** — frase curta que repete toda hora, tipo saudação e prévia, já sai pronta.
+- **Fallback local** — se a inferência falhar, o servidor monta um prompt de contingência com o briefing de verdade, em vez de devolver um erro seco. O campo `fonte` conta a verdade: `local`.
+- **Briefing compacto** — eu resumo o contexto e corto campo longo antes de inferir. Menos entrada, resposta mais rápida e mais barata.
 - **Front leve** — fontes locais, ícones SVG, animação só em `transform` e `opacity`, respeito a `prefers-reduced-motion` e economia de dados.
 
 ---
 
 ## Design system e responsividade
 
-Mesmo corpo, mesma pele. Site, W3D, assinatura, admin e documentação compartilham o mesmo design system: preto com quadriculado sutil, lava amarelo/laranja contida, Inter delicada com títulos leves, muito respiro, logo oficial da Web Wild e ícones SVG de traço fino com microanimação discreta. Nada de emoji, nada de brilho exagerado, nada com cara de template gerado.
+Mesmo corpo, mesma pele. Site, W3D, assinatura e documentação compartilham o mesmo design system: preto com quadriculado sutil, lava amarelo/laranja contida, Inter delicada com títulos leves, muito respiro, logo oficial da Web Wild e ícones SVG de traço fino com microanimação discreta. Nada de emoji, nada de brilho exagerado, nada com cara de template gerado.
 
-- **Menu vertical flush** — desce colado na barra horizontal, como continuação dela, sem tampa, sem vão e sem escurecer a página.
-- **Armadura** — botões do menu e das Conversas voam e se remontam encaixando, só com `transform` e opacidade.
+- **Menu vertical flush** — desce colado na barra horizontal, como continuação dela. Sem tampa, sem vão e sem escurecer a página.
+- **Armadura** — os botões do menu e das Conversas voam e se remontam encaixando, só com `transform` e opacidade.
 - **Composer responsivo** — modelo, voz, ligar e texto sempre dentro da tela, com respiro, em qualquer largura.
-- **Leitura confortável** — índice lateral no desktop, chips roláveis no celular, âncoras com margem para a barra fixa.
+- **Leitura confortável** — índice lateral no desktop, chips roláveis no celular, âncoras com margem pra barra fixa não cobrir nada.
 
-Fluidez no celular faz parte da beleza: se trava no aparelho do cliente, não está pronto.
+Fluidez no celular faz parte da beleza, mano. Se trava no aparelho do cliente, pra mim não tá pronto.
 
 ---
 
 ## Versões e evolução
 
-Construído em ciclos curtos, testado como cliente.
+Eu construí em ciclos curtos e testei como cliente, não só como programador olhando código.
 
 | Marco | O que entrou |
 |---|---|
 | Nascimento | Gerador de prompts contínuo com o site: mesmo menu, mesmo design, histórico salvo |
 | Login próprio | OAuth Google com PKCE, sessão em todo o domínio, API fechada por sessão e CSRF |
-| Produto | Admin com integrações e notificações, assinatura com cotas, webhook de pagamento |
+| Produto | Assinatura com cotas e webhook de pagamento |
 | Conversa | Entender antes de gerar, menu Conversas como expansão da barra, animação armadura |
 | Modelo | Família W3D 3.4 Swayable com perfis Turbo, Deep, Creative e Técnico |
 | Voz | Ditado, ligação ao vivo com onda reativa, opções de voz e voz neural |
 | Regra atual | IA só para devs, uso liberado após assinar, gate no servidor |
 | Agora | Documentação pública e API própria documentada como produto |
 
-Cada versão é construída fora da produção, testada em celular e desktop como um cliente usaria, e só então publicada como pacote fechado. Correção de defeito vira versão nova — nada de remendo direto no ar.
+Cada versão eu construo fora da produção, testo em celular e desktop do jeito que um cliente usaria, e só depois publico como pacote fechado. Achou defeito? Vira versão nova. Nada de remendo direto no ar.
 
 ---
 
 ## Limites e boas práticas
 
-Para tirar o melhor do W3D:
+Pra tirar o melhor do W3D, o segredo é simples:
 
 - **Briefing bom, prompt bom.** Nome, cidade, o que vende, ação principal, estilo e cores valem mais que qualquer truque.
-- **Escolha o perfil pela tarefa:** Turbo para pressa, Deep para estratégia, Creative para marca, Técnico para sistema.
-- **Revise antes de construir.** O prompt é engenharia pronta para uso, mas quem assina o projeto é você: confira preços, prazos e dados do cliente.
-- **Não cole segredo no briefing.** Senha, chave e dado pessoal de cliente não pertencem a prompt nenhum.
-- **Respeite as cotas.** Conversa é livre dentro do plano; geração conta. Rajada de automação contra a API vira `429` e pode suspender o acesso.
-- Histórico local ao aparelho: trocou de celular, as conversas antigas não viajam — copie os prompts importantes.
-- Fora de sites e sistemas, o W3D recusa. Ele é especialista, não faz-tudo.
+- **Escolhe o perfil pela tarefa:** Turbo pra pressa, Deep pra estratégia, Creative pra marca, Técnico pra sistema.
+- **Revê antes de construir.** O prompt já vem como engenharia pronta pra uso, mas quem assina o projeto é você. Confere preço, prazo e dado do cliente.
+- **Não cola segredo no briefing.** Senha, chave e dado pessoal de cliente não pertencem a prompt nenhum.
+- **Respeita as cotas.** Conversa é livre dentro do plano; geração conta. Rajada de automação contra a API vira `429` e pode suspender o acesso.
+- Histórico é local ao aparelho: trocou de celular, as conversas antigas não viajam junto. Copia os prompts importantes.
+- Fora de sites e sistemas, o W3D recusa. Ele é especialista, não é faz-tudo.
 
 ---
 
 ## Regras de uso
 
-O combinado, em linguagem direta.
+O combinado, em linguagem direta, sem letra miúda escondida:
 
 - O W3D é uma ferramenta para desenvolvedores criarem sites e sistemas. Uso para spam, golpe, página falsa ou conteúdo ilegal encerra o acesso.
-- A assinatura é pessoal, no login Google assinante. Compartilhar conta para furar cota pode suspender o plano.
-- Os prompts gerados são seus para usar nos seus projetos. A marca W3D, a interface e esta documentação são da Web Wild.
-- Preço, cota e perfis podem evoluir; o que vale é o que a página de assinatura mostra no momento da contratação.
-- Manutenção rápida pode pausar a IA por instantes (`503`). Assinante não perde cota por erro do servidor.
+- A assinatura é pessoal, no login Google assinante. Compartilhar conta pra furar cota pode suspender o plano.
+- Os prompts gerados são seus, pra usar nos seus projetos. A marca W3D, a interface e esta documentação são da Web Wild.
+- Preço, cota e perfis podem evoluir. O que vale é o que a página de assinatura mostra no momento da contratação.
+- Manutenção rápida pode pausar a IA por instantes (`503`). E assinante não perde cota por erro do servidor, isso eu garanto na regra.
 - Dúvida, suporte ou proposta comercial: WhatsApp da Web Wild.
 
 ---
 
 ## Diário de engenharia: como eu construí o W3D
 
-Eu vou contar do meu jeito, simples de ler.
+Vou contar do meu jeito, simples de ler.
 
 Eu tive a ideia porque eu via um problema todo dia.
 Loja boa vendendo só pelo Instagram.
@@ -681,25 +669,24 @@ Cliente pesquisando no Google e não achando a loja.
 Dev perdendo tempo montando prompt genérico.
 E IA respondendo qualquer coisa, sem regra, sem foco.
 
-Eu pensei: e se eu codificasse um cérebro para a minha empresa?
+Aí eu pensei: e se eu codificasse um cérebro pra minha empresa?
 Um cérebro que entende o projeto antes de gerar.
 Que conversa igual gente.
-Que depois entrega um prompt técnico, pronto para construir.
+Que depois entrega um prompt técnico, pronto pra construir.
 
 Foi assim que nasceu o W3D.
 
 ### O problema que eu via
 
-Eu construo site para loja.
-Eu sei o que um site precisa ter para vender.
+Eu construo site pra loja, então eu sei o que um site precisa ter pra vender.
 Botão de WhatsApp no lugar certo.
 Catálogo com preço.
 Endereço, horário e mapa.
 Foto real, não imagem inventada.
 Animação bonita, mas leve no celular fraco.
 
-O problema é que prompt genérico não sabe disso.
-Ele entrega texto bonito e vazio.
+O problema é que prompt genérico não sabe nada disso, cara.
+Ele entrega um texto bonito e vazio.
 Aí o dev perde tempo corrigindo.
 E o cliente perde venda esperando.
 
@@ -721,31 +708,29 @@ Quem entra na Web Wild e clica em W3D continua no mesmo corpo.
 Site é a presença.
 W3D é o cérebro.
 Ágile é a operação.
-Admin é o controle.
 Assinatura é a energia.
 API é o sistema nervoso.
 
 ### O servidor que eu peguei
 
-Eu coloquei o sistema para rodar na minha hospedagem, no meu servidor.
-Eu não quis depender de estrutura cara no começo.
+Eu coloquei o sistema pra rodar na minha hospedagem, no meu servidor.
+Não quis depender de estrutura cara no começo.
 Eu quis provar o produto rodando de verdade, com cliente real usando.
 
-Por isso eu otimizei tudo para rodar leve.
+Por isso eu otimizei tudo pra rodar leve.
 Fonte local, sem depender de CDN.
 Ícone em SVG, sem biblioteca pesada.
 Animação só em `transform` e `opacity`.
-Cache de prompt para não gastar inferência à toa.
-Briefing compacto para gastar menos entrada.
-Orçamento de tempo para a tela nunca travar esperando.
+Cache de prompt pra não gastar inferência à toa.
+Briefing compacto pra gastar menos entrada.
+Orçamento de tempo pra tela nunca travar esperando.
 
-Se roda leve no meu servidor e fluido no celular do cliente, está certo.
+Se roda leve no meu servidor e fluido no celular do cliente, tá certo.
 Se trava, eu corrijo. Simples assim.
 
 ### Como eu construí, camada por camada
 
-Eu não fiz tudo de uma vez.
-Eu fui camada por camada, testando como cliente.
+Eu não fiz tudo de uma vez, não. Fui camada por camada, testando como cliente.
 
 **Primeira camada: a interface.**
 Eu codifiquei o composer, o histórico e o menu.
@@ -758,7 +743,7 @@ Composer responsivo, com respiro, sem cortar nada no celular.
 Eu implementei login Google próprio, com OAuth e PKCE.
 Sessão segura, válida no site inteiro.
 Entrou na home, continua logado no W3D.
-Sem gambiarra de mandar o cliente para outro sistema.
+Sem gambiarra de mandar o cliente pra outro sistema.
 
 **Terceira camada: a conversa antes do prompt.**
 Eu percebi que briefing vago gera prompt genérico.
@@ -770,33 +755,31 @@ E conversa não gasta cota do cliente.
 **Quarta camada: os modelos.**
 Eu criei a família W3D 3.4 Swayable.
 Cinco perfis com parâmetro real diferente.
-Turbo para pressa.
-Deep para estratégia.
-Creative para marca ousada.
-Técnico para sistema.
-Swayable para o equilíbrio do dia a dia.
+Turbo pra pressa.
+Deep pra estratégia.
+Creative pra marca ousada.
+Técnico pra sistema.
+Swayable pro equilíbrio do dia a dia.
 
 **Quinta camada: a voz.**
-Eu coloquei microfone para ditar.
+Eu coloquei microfone pra ditar.
 Depois eu fiz a ligação ao vivo.
 Ele escuta, transcreve, responde falando.
 A onda reage à voz de verdade.
 Falar por cima interrompe na hora.
-Eu escolhi opções de voz porque voz robótica espanta cliente.
+E eu escolhi opções de voz porque voz robótica espanta cliente, mano.
 
-**Sexta camada: assinatura e admin.**
+**Sexta camada: a assinatura.**
 Eu entendi que IA custa dinheiro de verdade.
-Então eu codifiquei assinatura para sustentar o produto.
+Então eu codifiquei a assinatura pra sustentar o produto.
 Só dev assinante usa. Regra no servidor, não só na tela.
-E eu fiz o painel do administrador para eu controlar tudo.
-Integrações, notificações, planos, cotas e auditoria.
-Separado por abas, simples e elegante.
+Plano, cota e webhook de pagamento amarrados na API.
 
 **Sétima camada: a API própria e esta documentação.**
 Eu documentei o funcionamento como produto.
 Endpoint por endpoint.
 Erro por erro.
-Para qualquer dev sênior ler e entender como eu penso o sistema.
+Pra qualquer dev sênior ler e entender como eu penso o sistema.
 
 ### O que eu aprendi construindo
 
@@ -804,20 +787,20 @@ Eu aprendi que o pedido digitado tem que mandar.
 Seletor da interface é sugestão.
 Quem sabe do projeto é o dev que escreveu.
 
-Eu aprendi que falhar cedo economiza dinheiro.
+Aprendi também que falhar cedo economiza dinheiro.
 Erro de sessão, plano e tamanho eu recuso antes de gastar inferência.
 
-Eu aprendi que fallback honesto vale mais que erro seco.
+E que fallback honesto vale mais que erro seco.
 Se a geração falhar, eu entrego prompt de contingência com o briefing real.
 E eu declaro a fonte. Sem maquiagem.
 
-Eu aprendi que fluidez é beleza.
+Fluidez é beleza, eu aprendi isso na prática.
 Se trava no meu celular, que é potente, imagina no celular fraco do cliente.
 
 É esse o meu método.
 Eu codifico, eu testo como cliente, eu corrijo milimetricamente e só então eu publico.
 
-Daqui para frente, eu detalho cada camada.
+Daqui pra frente, eu detalho cada camada.
 Com número, com exemplo e com código.
 Do jeito que eu construí.
 
@@ -825,20 +808,20 @@ Do jeito que eu construí.
 
 ## Manual de engenharia do W3D
 
-As seções anteriores apresentam o produto. Daqui em diante, este README vira o manual de engenharia da camada W3D: como cada decisão é tomada, quais são os limites numéricos, o que acontece em cada erro e como um desenvolvedor sênior deve raciocinar sobre o sistema. Nada aqui é promessa de marketing — são os contratos e comportamentos implementados na versão vigente do produto.
+Até aqui eu apresentei o produto. Daqui pra frente, este README vira o manual de engenharia da camada W3D: como eu tomo cada decisão, quais são os limites numéricos, o que acontece em cada erro e como um dev sênior deve raciocinar sobre o sistema. Nada aqui é promessa de marketing, cara. São os contratos e os comportamentos que eu implementei na versão vigente.
 
 ### Princípios que governam o desenho
 
 1. **O pedido do dev manda.** Texto digitado e conversa prevalecem sobre qualquer seletor da interface. Seletor é sugestão; briefing é verdade.
-2. **Falhar cedo e barato.** Método, origem, sessão, CSRF, plano e tamanho são validados antes de qualquer trabalho caro. Requisição inválida não consome inferência.
-3. **Nada genérico.** Briefing vago dispara conversa, não prompt de template. Nome de negócio nunca é inventado; nicho nunca é presumido contra o texto.
+2. **Falhar cedo e barato.** Método, origem, sessão, CSRF, plano e tamanho eu valido antes de qualquer trabalho caro. Requisição inválida não consome inferência.
+3. **Nada genérico.** Briefing vago dispara conversa, não prompt de template. Nome de negócio eu nunca invento; nicho eu nunca presumo contra o texto.
 4. **A fonte conta a verdade.** Toda resposta declara de onde veio: `w3d`, `w3d-cache`, `local`, `recusa` ou `w3d-identidade`. O cliente nunca precisa adivinhar.
-5. **Gate no servidor, sempre.** Regra comercial não é botão escondido. Assinatura, cota e pausa de manutenção valem na API, inclusive para cache e fallback.
-6. **Segredo fora da superfície pública.** Credencial não mora em pacote, tela, resposta ou log de cliente. No painel, segredo é write-only.
+5. **Gate no servidor, sempre.** Regra comercial não é botão escondido. Assinatura, cota e pausa de manutenção valem na API, inclusive pra cache e fallback.
+6. **Segredo fora da superfície pública.** Credencial não mora em pacote, tela, resposta ou log de cliente. Segredo é write-only.
 7. **Orçamento de tempo total.** A geração tem prazo somando todas as tentativas. A interface espera um pouco mais que o servidor e avisa, em vez de abortar no meio.
 8. **Especialista, não faz-tudo.** Fora de sites e sistemas, recusa curta e educada, resolvida sem inferência e sem cota.
 9. **Design é parte do produto.** Fluidez no celular, respiro, tipografia delicada e movimento com propósito não são enfeite: são critério de aceite.
-10. **Limite declarado vale mais que promessa.** O que ainda não existe — como sincronização de histórico entre aparelhos — é dito como limite, não maquiado.
+10. **Limite declarado vale mais que promessa.** O que ainda não existe — como sincronização de histórico entre aparelhos — eu digo como limite, não maquio.
 
 ### O que a camada W3D faz, e o que ela não faz
 
@@ -849,15 +832,15 @@ As seções anteriores apresentam o produto. Daqui em diante, este README vira o
 | Aplica perfis de inferência por tarefa | Não expõe detalhe interno de infraestrutura |
 | Controla plano, cota, cache e fallback | Não libera uso fora da assinatura ativa |
 | Fala e escuta em ligação pt-BR | Não grava a ligação como produto nem vende dados |
-| Registra auditoria e notifica o dono | Não mostra segredo em tela, nem para o admin |
+| Registra eventos de pagamento | Não mostra segredo em tela, pra ninguém |
 
-Essa fronteira é deliberada: o W3D é o cérebro que projeta. Quem constrói é a ferramenta do dev, a partir do prompt; quem opera a loja depois é a Ágile; quem vende é o site da Web Wild.
+Essa fronteira é deliberada, eu desenhei assim: o W3D é o cérebro que projeta. Quem constrói é a ferramenta do dev, a partir do prompt; quem opera a loja depois é a Ágile; quem vende é o site da Web Wild.
 
 ---
 
 ## Filosofia: o organismo vivo em detalhe
 
-A metáfora do organismo vivo não é slogan. Ela descreve dependências reais entre as partes do ecossistema e explica por que nenhuma peça é descartável.
+A metáfora do organismo vivo não é slogan meu, não. Ela descreve dependências reais entre as partes do ecossistema e explica por que nenhuma peça é descartável.
 
 ### Fluxo de energia do organismo
 
@@ -871,24 +854,20 @@ flowchart LR
     LOJA --> AGILE[Ágile<br/>operação]
     AGILE -->|agenda e CRM| CLIENTE[Cliente da loja]
     ASS[Assinatura<br/>energia] --> W3D
-    ADM[Admin<br/>controle] --> W3D
-    ADM --> ASS
     API[API e docs<br/>sistema nervoso] --- W3D
-    API --- ADM
 ```
 
-Leitura do fluxo, órgão por órgão:
+Leitura do fluxo, órgão por órgão, do jeito que eu penso:
 
 - **Presença (site).** É a pele e a cara do organismo: recebe o visitante, mostra planos e showcases, e separa os dois públicos — lojista que quer site e dev que quer a IA.
 - **Cérebro (W3D).** Recebe intenção em linguagem natural e devolve especificação de engenharia. Não atende o público final da loja; atende quem constrói.
 - **Operação (Ágile).** Depois que o site da loja existe, a rotina — agenda, clientes, lembretes — roda na Ágile, atrás da vitrine.
-- **Energia (assinatura).** Inferência custa. A assinatura converte uso em receita recorrente e paga a conta da IA sem anúncio e sem vender dados.
-- **Controle (admin).** O dono enxerga o organismo inteiro: uso, assinantes, integrações, notificações e o interruptor de manutenção.
+- **Energia (assinatura).** Inferência custa, mano. A assinatura converte uso em receita recorrente e paga a conta da IA sem anúncio e sem vender dados.
 - **Sistema nervoso (API e docs).** O contrato que liga as partes. Sem API documentada, cada integração vira adivinhação; com ela, o comportamento é previsível e testável.
 
 ### Por que isso importa para o dev
 
-Um dev que usa o W3D não está comprando "mais um chat". Está plugando no cérebro de um ecossistema que já resolve presença, operação e cobrança. O prompt gerado já nasce sabendo que existe agendamento para embutir, WhatsApp como ação principal da loja brasileira e design system da casa como referência de qualidade. É esse contexto acumulado — regras, limites, anatomia de prompt e testes — que a camada de orquestração carrega em cada geração.
+Um dev que usa o W3D não tá comprando "mais um chat". Ele tá plugando no cérebro de um ecossistema que já resolve presença, operação e cobrança. O prompt gerado já nasce sabendo que existe agendamento pra embutir, WhatsApp como ação principal da loja brasileira e design system da casa como referência de qualidade. É esse contexto acumulado — regras, limites, anatomia de prompt e testes — que a camada de orquestração carrega em cada geração.
 
 ### Regras de convivência entre os órgãos
 
@@ -897,14 +876,13 @@ Um dev que usa o W3D não está comprando "mais um chat". Está plugando no cér
 | A página da loja na Ágile nunca é chamada de "site" no marketing | Não canibalizar o site profissional da Web Wild |
 | Site novo nasce com agendamento Ágile embutido quando faz sentido | Presença e operação vendem juntas |
 | W3D só atende dev assinante | Proteger custo de inferência e posicionamento |
-| Admin é uma conta só, a do dono | Controle geral sem superfície de ataque extra |
 | Documentação pública não expõe interno | Contrato é comportamento, não implementação |
 
 ---
 
 ## Pipeline de pensamento, passo a passo
 
-Cada requisição de geração atravessa as mesmas etapas, na mesma ordem. A ordem é o produto: ela garante que erro barato seja recusado antes do trabalho caro e que nenhuma regra comercial seja contornada por atalho.
+Cada requisição de geração atravessa as mesmas etapas, na mesma ordem. E a ordem é o produto: ela garante que erro barato seja recusado antes do trabalho caro e que nenhuma regra comercial seja contornada por atalho. Eu montei assim de propósito.
 
 | # | Etapa | O que acontece | Custo |
 |---|---|---|---|
@@ -913,7 +891,7 @@ Cada requisição de geração atravessa as mesmas etapas, na mesma ordem. A ord
 | 3 | Sessão | Sem login Google, `401` com rotas de login e assinatura | Zero |
 | 4 | CSRF | Token da sessão conferido em tempo constante | Zero |
 | 5 | Gate de plano | Plano Grátis recebe `403 assinatura_necessaria` | Zero |
-| 6 | Pausa | IA em manutenção responde `503` para não-admin | Zero |
+| 6 | Pausa | IA em manutenção responde `503` | Zero |
 | 7 | Tipo e tamanho | JSON obrigatório; corpo acima do teto recebe `413` | Zero |
 | 8 | Rate limit por IP | Rajada anti-abuso recebe `429` | Zero |
 | 9 | Parse e tetos por campo | Campos cortados nos limites documentados | Zero |
@@ -932,19 +910,19 @@ Cada requisição de geração atravessa as mesmas etapas, na mesma ordem. A ord
 
 Três consequências práticas desse desenho:
 
-- **Identidade e recusa são grátis.** Não faz sentido cobrar cota para dizer o próprio nome ou para recusar uma receita de bolo.
-- **Conversa é grátis.** Cobrar por pergunta puniria justamente o comportamento que melhora o prompt final.
+- **Identidade e recusa são grátis.** Não faz sentido cobrar cota pra dizer o próprio nome ou pra recusar uma receita de bolo.
+- **Conversa é grátis.** Cobrar por pergunta puniria justamente o comportamento que melhora o prompt final. Eu não vou fazer isso.
 - **Cache vem antes da cota.** Se a resposta já existe, o dev não paga de novo pelo mesmo briefing — mas o gate de assinatura vem antes do cache, então plano Grátis não fura a regra pelo atalho.
 
 ### Normalização e guarda de tema
 
-Antes de decidir, o texto é normalizado: minúsculas e remoção de acentos. A guarda procura sinais de tema de site/sistema — loja, landing, catálogo, agendamento, delivery, WhatsApp, clínica, academia, oficina e dezenas de outros — e sinais claros de fora do tema, como previsão do tempo, piada, receita, tradução e horóscopo.
+Antes de decidir, eu normalizo o texto: minúsculas e remoção de acentos. A guarda procura sinais de tema de site/sistema — loja, landing, catálogo, agendamento, delivery, WhatsApp, clínica, academia, oficina e dezenas de outros — e sinais claros de fora do tema, como previsão do tempo, piada, receita, tradução e horóscopo.
 
-A regra é conservadora a favor do dev: havendo sinal de tema, o pedido segue mesmo que contenha palavras ambíguas. Só recusa quando não há sinal de tema e há sinal claro de fora do tema, ou quando é uma pergunta curta genérica. Briefing de projeto escrito de forma incomum não deve ser punido por um classificador apressado.
+A regra é conservadora a favor do dev: havendo sinal de tema, o pedido segue mesmo que contenha palavras ambíguas. Só recuso quando não há sinal de tema e há sinal claro de fora do tema, ou quando é uma pergunta curta genérica. Briefing de projeto escrito de forma incomum não merece ser punido por um classificador apressado, né.
 
 ### O briefing compacto
 
-A orquestração não manda a conversa crua para a inferência. Ela monta um briefing compacto, em uma estrutura fixa:
+A orquestração não manda a conversa crua pra inferência. Eu monto um briefing compacto, numa estrutura fixa:
 
 ```text
 PEDIDO DO CLIENTE (prevalece sobre nicho/estilo/cores/objetivo
@@ -970,7 +948,7 @@ A instrução de geração manda revisar o próprio rascunho antes de entregar: 
 
 ## Decisão: conversar ou gerar
 
-A decisão mais importante do produto é quando **não** gerar ainda. Prompt gerado cedo demais, com briefing vago, sai genérico — e genérico é o defeito que o W3D existe para evitar.
+A decisão mais importante do produto, pra mim, é quando **não** gerar ainda. Prompt gerado cedo demais, com briefing vago, sai genérico — e genérico é justamente o defeito que o W3D existe pra evitar.
 
 ### A regra, com números
 
@@ -990,7 +968,7 @@ Na segunda rodada, o limiar sobe em uma palavra. A conversa só acontece se toda
 2. Ainda há rodada de conversa disponível no perfil.
 3. O total de palavras está abaixo do limiar.
 
-Fora isso, gera. Briefing completo nunca é interrogado; dev impaciente nunca é refém do questionário.
+Fora isso, gera. Briefing completo nunca é interrogado; dev impaciente nunca fica refém do questionário. Cara, eu mesmo não teria paciência pra isso.
 
 ### Exemplos de decisão
 
@@ -1013,17 +991,17 @@ No máximo três perguntas curtas por rodada, sempre sobre o que falta de verdad
 - Estilo e cores imaginados.
 - Seções obrigatórias: catálogo com preços, agendamento, galeria.
 
-Se a inferência da conversa falhar, existe pergunta de contingência local, em duas versões — primeira rodada fecha negócio e ação; segunda fecha estilo e seções. O produto nunca fica mudo por falha interna.
+Se a inferência da conversa falhar, eu deixei pergunta de contingência local, em duas versões — primeira rodada fecha negócio e ação; segunda fecha estilo e seções. O produto nunca fica mudo por falha interna.
 
 ### Canal de voz muda a conversa
 
-Com `canal: "ligacao"`, a resposta de conversa vira fala: no máximo duas frases curtas e uma pergunta simples, sem listas, sem numeração e sem markdown. Quem está no telefone não lê bullet point. O prompt final, quando gerado na ligação, é resumido em voz e salvo inteiro na conversa escrita.
+Com `canal: "ligacao"`, a resposta de conversa vira fala: no máximo duas frases curtas e uma pergunta simples, sem listas, sem numeração e sem markdown. Quem tá no telefone não lê bullet point, né. O prompt final, quando gerado na ligação, é resumido em voz e salvo inteiro na conversa escrita.
 
 ---
 
 ## Perfis de modelo em profundidade
 
-Os cinco perfis compartilham orquestração, guarda de tema, gate e anatomia de prompt. O que muda é parâmetro real de inferência e de comportamento:
+Os cinco perfis compartilham orquestração, guarda de tema, gate e anatomia de prompt. O que muda é parâmetro real de inferência e de comportamento — não é só nome bonito no seletor:
 
 | Parâmetro | Swayable | Turbo | Deep | Creative | Técnico |
 |---|---:|---:|---:|---:|---:|
@@ -1035,18 +1013,18 @@ Os cinco perfis compartilham orquestração, guarda de tema, gate e anatomia de 
 | Limiar de palavras | 13 | 8 | 16 | 13 | 13 |
 | Profundidade de raciocínio | Mínima | Mínima | Alta | Média | Média |
 
-Como ler essa tabela como engenheiro:
+Como eu leio essa tabela, como engenheiro:
 
-- **Temperatura** controla ousadia. Técnico em 0,25 é quase determinístico: mesma entrada tende à mesma especificação. Creative em 0,95 aceita variar para fugir do template.
-- **Orçamento de geração** limita o tamanho da saída. Turbo entrega prompt enxuto de propósito; Deep tem fôlego para detalhar negócio, objeções e conversão.
-- **Teto de palavras** é instrução de escrita, não só limite técnico: prompt bom é curto o bastante para ser executado sem ambiguidade.
+- **Temperatura** controla a ousadia. Técnico em 0,25 é quase determinístico: mesma entrada tende à mesma especificação. Creative em 0,95 aceita variar pra fugir do template.
+- **Orçamento de geração** limita o tamanho da saída. Turbo entrega prompt enxuto de propósito; Deep tem fôlego pra detalhar negócio, objeções e conversão.
+- **Teto de palavras** é instrução de escrita, não só limite técnico: prompt bom é curto o bastante pra ser executado sem ambiguidade.
 - **Limiar e rodadas** definem quanta conversa cada perfil tolera antes de gerar. Deep pergunta mais porque promete profundidade; Turbo pergunta menos porque promete velocidade.
 
 ### Escolha, persistência e validação
 
 - A escolha do perfil fica salva no aparelho e volta na próxima visita.
 - O servidor valida o `id` contra lista fechada. Id desconhecido, antigo ou adulterado cai em `swayable` — nunca quebra, nunca vaza.
-- A resposta sempre declara `modelo_publico` e `modelo_id`, para o cliente conferir o que foi usado.
+- A resposta sempre declara `modelo_publico` e `modelo_id`, pro cliente conferir o que foi usado.
 - Perguntar o modelo responde o perfil selecionado no momento, inclusive Turbo, Deep, Creative ou Técnico.
 
 ### Qual perfil para qual trabalho
@@ -1066,7 +1044,7 @@ Como ler essa tabela como engenheiro:
 ## Anatomia completa do prompt, bloco por bloco
 
 Eu codifiquei a saída em nove blocos fixos.
-Eu escolhi esse método porque prompt sem estrutura vira texto bonito e inútil.
+Escolhi esse método porque prompt sem estrutura vira texto bonito e inútil, mano.
 Com bloco fixo, o dev confere item por item.
 E a ferramenta que constrói não precisa adivinhar nada.
 
@@ -1085,7 +1063,7 @@ E a ferramenta que constrói não precisa adivinhar nada.
 ### Exemplo longo comentado
 
 O exemplo abaixo é **ilustrativo**.
-Eu escrevi ele para mostrar o formato que eu exijo.
+Eu escrevi ele pra mostrar o formato que eu exijo.
 Ele não é saída copiada de um cliente real.
 
 Entrada de exemplo:
@@ -1160,7 +1138,7 @@ Contraste mínimo AA em texto e botão.
 [ ] LCP abaixo de 2,5s no teste móvel.
 ```
 
-Repare no que eu **não** deixo entrar:
+Olha só o que eu **não** deixo entrar de jeito nenhum:
 
 - Nome de convênio inventado.
 - Preço que o cliente não passou.
@@ -1168,28 +1146,26 @@ Repare no que eu **não** deixo entrar:
 - Foto de banco fingindo ser gente real da empresa.
 - Lorem ipsum em qualquer seção.
 
-Isso é regra minha, codificada na instrução de geração.
-Prompt específico daquele negócio, zero genérico.
+Isso aí é regra minha mesmo, tá codificado na instrução de geração.
+O prompt tem que nascer daquele negócio específico, cara — nada de texto genérico que serve pra todo mundo e não serve pra ninguém.
 
 ### Como eu trato dado que falta
 
-Se o briefing não traz preço, eu não invento preço.
-Eu mando escrever "consulte o valor" ou pedir o dado na conversa.
-Se não traz nome, eu não invento nome.
-Eu uso o negócio descrito pelo cliente.
-Se o nicho selecionado briga com o pedido digitado, eu ignoro o selecionado.
+Se o briefing não traz preço, eu não invento preço. Simples assim.
+Mando escrever "consulte o valor" ou pedir o dado na conversa.
+Sem nome? Também não invento nome, uso o negócio do jeito que o cliente descreveu.
+E se o nicho selecionado briga com o pedido digitado, quem ganha é o pedido digitado, sempre.
 
-Eu já vi esse defeito acontecer: cliente pede clínica e sai prompt de loja de carro porque o seletor nasceu no padrão.
-Eu corrigi na raiz: nicho nasce automático, pelo pedido.
-E criei guarda para cliente antigo em cache que ainda manda o padrão sem escolher.
+Eu já vi esse defeito acontecer, mano: cliente pede clínica e sai prompt de loja de carro, só porque o seletor nasceu no padrão.
+Corrigi na raiz — o nicho nasce automático, pelo pedido.
+E ainda criei uma guarda pra cliente antigo em cache que continua mandando o padrão sem ter escolhido nada.
 
 ---
 
 ## API própria, endpoint por endpoint
 
-Eu codifiquei a API no mesmo domínio do produto.
-Eu escolhi esse método porque sessão e CSRF ficam simples e seguros.
-Não é API aberta para terceiro raspar.
+Codifiquei a API no mesmo domínio do produto, e foi de propósito: assim sessão e CSRF ficam simples e seguros, sem gambiarra.
+Não é API aberta pra terceiro sair raspando, tá?
 É a superfície oficial do meu produto, fechada por login e assinatura.
 
 ### Cabeçalhos que eu uso
@@ -1205,9 +1181,9 @@ Não é API aberta para terceiro raspar.
 
 ### `GET /w3d/auth/me.php` — quem está logado
 
-Eu uso esse endpoint em qualquer página do site.
+Uso esse endpoint em qualquer página do site.
 Ele me diz se tem sessão, quem é, qual o plano e qual o token CSRF.
-Sem cache, sempre fresco.
+Sem cache, sempre fresquinho.
 
 Exemplo de chamada, em JavaScript:
 
@@ -1228,21 +1204,19 @@ Resposta de exemplo, com dados fictícios rotulados:
   "logado": true,
   "usuario": { "nome": "Dev Exemplo", "email": "dev@exemplo.com", "foto": "https://…" },
   "csrf": "token-da-sessao",
-  "admin": false,
   "plano": "pro"
 }
 ```
 
-Deslogado, eu devolvo `logado: false` e os campos de usuário, CSRF e plano nulos.
-Eu nunca devolvo segredo aqui. Só estado de sessão.
+Deslogado, devolvo `logado: false` e os campos de usuário, CSRF e plano nulos.
+E segredo aqui? Nunca. Só estado de sessão mesmo.
 
 ### `POST /w3d/api.php` — conversa, geração e ligação
 
-Esse é o coração.
-Um endpoint só, três comportamentos.
-Eu decido pelo briefing: conversar, gerar ou recusar.
+Esse aqui é o coração da coisa.
+Um endpoint só, três comportamentos: eu olho o briefing e decido se é pra conversar, gerar ou recusar.
 
-Limites reais que eu codifiquei:
+Os limites que eu codifiquei são esses aqui, sem chute:
 
 | Limite | Valor |
 |---|---:|
@@ -1258,7 +1232,7 @@ Limites reais que eu codifiquei:
 | Orçamento total de geração | 25 segundos somando tentativas |
 | Espera da tela | 35 segundos, com aviso aos 9 segundos |
 
-Exemplo de chamada completa:
+Uma chamada completa fica mais ou menos assim:
 
 ```js
 const r = await fetch('/w3d/api.php', {
@@ -1288,17 +1262,17 @@ const r = await fetch('/w3d/api.php', {
 const dados = await r.json();
 ```
 
-Como eu leio cada campo:
+E é assim que eu leio cada campo:
 
 - `descricao` é o pedido. Ele prevalece sobre todo o resto.
 - `modelo` é o perfil. Fora da lista fechada, eu caio no padrão.
-- `nicho` vazio quer dizer: deduz do meu pedido.
+- `nicho` vazio quer dizer: deduz aí do meu pedido.
 - `nicho_explicito` só é verdadeiro quando o dev escolheu de propósito.
 - `contexto` carrega a conversa anterior, com papel de cliente ou assistente.
 - `canal: "ligacao"` pede resposta oral curta.
 - `direto: true` pula a conversa e gera com o que tem.
 
-Resposta de conversa, de exemplo:
+Resposta de conversa, só de exemplo:
 
 ```json
 {
@@ -1312,7 +1286,7 @@ Resposta de conversa, de exemplo:
 }
 ```
 
-Resposta de geração, de exemplo:
+Resposta de geração, também de exemplo:
 
 ```json
 {
@@ -1326,7 +1300,7 @@ Resposta de geração, de exemplo:
 }
 ```
 
-Resposta de identidade, quando perguntam meu modelo:
+E quando perguntam meu modelo, a resposta de identidade é essa:
 
 ```json
 {
@@ -1339,7 +1313,7 @@ Resposta de identidade, quando perguntam meu modelo:
 }
 ```
 
-Resposta de recusa fora do tema:
+Já a recusa fora do tema volta assim:
 
 ```json
 {
@@ -1354,11 +1328,11 @@ Resposta de recusa fora do tema:
 
 ### `POST /w3d/tts.php` — a voz da ligação
 
-Eu recebo texto curto e devolvo áudio WAV.
-Eu sanitizo o texto no servidor: link e marcação saem fora.
-Ligação é conversa, não leitura de documento.
+Recebo um texto curto e devolvo áudio WAV.
+Antes, sanitizo o texto no servidor: link e marcação saem fora.
+Ligação é conversa, cara, não é leitura de documento.
 
-Limites reais que eu codifiquei:
+Os limites reais que eu codifiquei:
 
 | Limite | Valor |
 |---|---:|
@@ -1370,8 +1344,8 @@ Limites reais que eu codifiquei:
 | Cota de voz do plano Pro | 30.000 caracteres por dia, configurável |
 | Áudio entregue | WAV mono, 16 bits, taxa declarada no arquivo |
 
-Vozes públicas que eu ofereço: `calorosa`, `amigavel`, `suave`, `clara` e `leve`.
-Voz fora da lista cai na padrão configurada. Nunca quebra.
+As vozes públicas que eu ofereço são `calorosa`, `amigavel`, `suave`, `clara` e `leve`.
+Se vier uma voz fora da lista, cai na padrão configurada e pronto. Nunca quebra por causa disso.
 
 Exemplo de chamada:
 
@@ -1392,25 +1366,23 @@ const r = await fetch('/w3d/tts.php', {
 const audio = await r.blob(); // audio/wav
 ```
 
-Erro de voz volta em JSON, no mesmo formato da API.
-Cliente nunca recebe página de erro HTML onde esperava áudio.
+Se der erro de voz, volta em JSON, no mesmo formato da API.
+Nada de o cliente receber página de erro em HTML quando ele tava esperando áudio, né.
 
 ### `GET /w3d/assinatura.php` — planos e checkout
 
-Página pública.
-Mostra plano vigente, preço e cota lidos do meu painel.
-Eu escolhi ler do painel para mudar preço sem fazer deploy.
-Logado, ela mostra o plano atual da conta.
-É para cá que a API aponta quem bate no gate.
+Página pública, sem mistério.
+Ela mostra plano vigente, preço e cota lidos da configuração do produto — fiz assim pra conseguir mudar preço sem precisar fazer deploy toda vez.
+Se a pessoa tá logada, mostra também o plano atual da conta dela.
+E é pra cá que a API aponta quem bate no gate.
 
 ### `POST /w3d/webhook-asaas.php` — pagamento ativa sozinho
 
-Eu cadastrei esse endpoint para o provedor de pagamento me avisar.
-Ele exige token próprio no cabeçalho, comparado em tempo constante.
-Corpo acima de 65.536 bytes eu recuso.
+Cadastrei esse endpoint pro provedor de pagamento me avisar quando algo acontece.
+Ele exige um token próprio no cabeçalho, comparado em tempo constante, e corpo acima de 65.536 bytes eu recuso na hora.
 A referência externa da cobrança é o e-mail do assinante, o mesmo do login Google.
 
-Eventos reais que eu trato:
+Os eventos que eu trato de verdade são esses:
 
 | Evento | O que eu faço |
 |---|---|
@@ -1423,18 +1395,16 @@ Eventos reais que eu trato:
 | `PAYMENT_CHARGEBACK_REQUESTED` | Desligo o acesso Pro |
 | `SUBSCRIPTION_DELETED` | Desligo o acesso Pro |
 
-Eu codifiquei idempotência: o mesmo evento entregue duas vezes não duplica assinatura.
-Eu guardo os ids já processados e respondo `duplicado: true` na repetição.
+Também codifiquei idempotência, porque webhook repete, né: o mesmo evento entregue duas vezes não duplica assinatura.
+Guardo os ids já processados e, na repetição, respondo `duplicado: true`.
 Evento sem e-mail na referência eu confirmo, registro e não ativo nada.
-Cada evento gera notificação para mim e linha de auditoria.
+Cada evento gera notificação pra mim e uma linha de auditoria.
 
 ### Login Google e logout
 
-`GET /w3d/auth/google` inicia o fluxo com `state`, `nonce` e PKCE S256.
-O retorno valida tudo antes de criar sessão.
-Eu regenero o id da sessão no login, contra fixação de sessão.
-O retorno para a página de origem é validado para ser interno.
-Logout limpa o cookie nos caminhos do site e do W3D.
+`GET /w3d/auth/google` inicia o fluxo com `state`, `nonce` e PKCE S256, e o retorno valida tudo antes de criar sessão.
+No login eu regenero o id da sessão, contra fixação de sessão.
+O retorno pra página de origem é validado pra ser interno, e o logout limpa o cookie nos caminhos do site e do W3D.
 
 ### Erros, um por um, sem mistério
 
@@ -1449,19 +1419,18 @@ Logout limpa o cookie nos caminhos do site e do W3D.
 | `415` | Content-Type não é JSON | Mandar JSON de verdade |
 | `422` | Briefing vazio ou texto de voz vazio | Descrever o projeto |
 | `429` | Rate limit ou cota do plano | Esperar ou subir de plano |
-| `503` | IA pausada para manutenção rápida | Tentar de novo em instantes |
+| `503` | IA em manutenção | Tentar de novo em instantes |
 
-Eu nunca vazo detalhe interno em erro.
-Mensagem legível para o dev.
-Diagnóstico detalhado só no meu painel e no log do servidor.
+Eu nunca vazo detalhe interno em erro, cara.
+Pro dev vai uma mensagem legível, que ele entende e resolve.
+O diagnóstico detalhado fica só no log do servidor.
 
 ---
 
 ## Ligação e voz: a máquina de estados que eu codifiquei
 
-Eu quis conversa de verdade, não botão de microfone decorativo.
-Então eu desenhei a ligação como máquina de estados.
-Cada estado tem entrada, saída e limpeza.
+Eu queria conversa de verdade, não um botão de microfone decorativo que não serve pra nada.
+Então desenhei a ligação como máquina de estados: cada estado tem entrada, saída e limpeza. Sem bagunça.
 
 ```mermaid
 stateDiagram-v2
@@ -1491,23 +1460,23 @@ stateDiagram-v2
 | Bloqueado | Aviso claro de permissão | Texto continua funcionando |
 | Encerrado | Tela fecha | Limpo microfone, analisadores e timers |
 
-Decisões que eu tomei na voz:
+Umas decisões que eu tomei na voz e não abro mão:
 
-- **Resposta oral curta.** No máximo duas frases e uma pergunta. Prompt gerado vira resumo falado; o texto inteiro fica salvo.
-- **Interrupção de verdade.** Falou por cima, eu paro de falar e volto a ouvir.
-- **Guarda anti-eco.** Depois que eu falo, eu espero um instante antes de ouvir, para não transcrever minha própria voz.
-- **Onda pela amplitude real.** Não é animação fingida: a onda reage ao volume do microfone e do áudio que eu toco.
-- **Troca de voz no meio.** Trocou a voz, eu refalo a frase atual na voz nova, sem cair a ligação.
-- **Fallback honesto.** Se a voz do servidor falhar, o navegador fala com voz local pt-BR. A conversa não morre.
+- **Resposta oral curta.** No máximo duas frases e uma pergunta, senão vira palestra. Prompt gerado vira um resumo falado; o texto inteiro fica salvo.
+- **Interrupção de verdade.** Falou por cima? Eu paro de falar e volto a ouvir. Igual gente.
+- **Guarda anti-eco.** Depois que eu falo, espero um instante antes de ouvir, senão transcrevo minha própria voz e aí vira bagunça.
+- **Onda pela amplitude real.** Não é animação fingida não: a onda reage ao volume do microfone e do áudio que eu toco.
+- **Troca de voz no meio.** Trocou a voz no meio? Eu refalo a frase atual na voz nova, sem derrubar a ligação.
+- **Fallback honesto.** Se a voz do servidor falhar, o navegador fala com a voz local em pt-BR. A conversa não morre por isso.
 
 ---
 
 ## Histórico e chats: como eu guardo a conversa
 
-Eu guardo as conversas no aparelho do dev.
-Eu escolhi assim para lançar rápido e sem custo de banco por usuário no começo.
-E eu declaro o limite: trocou de aparelho, o histórico antigo não viaja.
-Sincronização por conta está no meu roteiro, e eu só anuncio quando existir.
+Guardo as conversas no aparelho do dev mesmo.
+Escolhi assim pra lançar rápido e sem custo de banco por usuário logo no começo.
+E declaro o limite na cara: trocou de aparelho, o histórico antigo não viaja junto.
+Sincronização por conta tá no meu roteiro, mas só anuncio quando existir de verdade.
 
 Cada conversa guarda:
 
@@ -1521,7 +1490,7 @@ Cada conversa guarda:
 | Tema | Classificado pelo pedido digitado, não pelo seletor |
 | Contexto da conversa | Restaura as rodadas de pergunta e resposta |
 
-Operações que eu codifiquei, todas por ícone SVG animado:
+As operações que eu codifiquei, todas por ícone SVG animado:
 
 - Renomear inline, sem sair da lista.
 - Fixar e desafixar no topo.
@@ -1531,19 +1500,18 @@ Operações que eu codifiquei, todas por ícone SVG animado:
 - Buscar no histórico pelo título e pelo tema.
 - Mostrar mais, em páginas, sem travar a lista.
 
-Em conversa longa, o botão de conversas continua acessível.
-Eu não obrigo ninguém a subir a página inteira para abrir o menu.
-Isso eu corrigi depois de usar eu mesmo e me irritar.
+Em conversa longa, o botão de conversas continua acessível — não obrigo ninguém a subir a página inteira só pra abrir o menu.
+Isso aí eu corrigi depois de usar eu mesmo e me irritar, confesso.
 
 ---
 
 ## Autenticação e sessão: como eu fechei a porta
 
-Eu implementei login Google próprio para o W3D.
-Não reaproveitei login de outro sistema meu.
-Produto sério tem porta própria.
+Implementei um login Google próprio pro W3D.
+Não reaproveitei login de outro sistema meu, não.
+Produto sério tem porta própria, mano.
 
-O fluxo que eu codifiquei:
+O fluxo que eu codifiquei é esse aqui:
 
 ```mermaid
 sequenceDiagram
@@ -1562,31 +1530,30 @@ sequenceDiagram
     W-->>D: sessão em cookie seguro
 ```
 
-Proteções que eu coloquei:
+E as proteções que eu coloquei foram essas:
 
 - `state` aleatório de 32 bytes, conferido com comparação em tempo constante.
 - `nonce` aleatório de 32 bytes, conferido na identidade recebida.
 - PKCE com método S256: o verificador nunca viaja na ida.
 - Validação de emissor, audiência, expiração e assunto da identidade.
-- Token de acesso descartado depois do login: eu não guardo o que não uso.
+- Token de acesso descartado depois do login: não guardo o que não uso.
 - Sessão regenerada no login, contra fixação de sessão.
 - Cookie `HttpOnly`, `Secure` e `SameSite=Lax`, válido no domínio inteiro.
 - Sessão guardada fora da pasta pública do site.
 - Validade de 30 dias, com conferência de idade do login.
-- Retorno pós-login só para caminho interno validado. Nada de redirecionar para fora.
+- Retorno pós-login só pra caminho interno validado. Nada de redirecionar pra fora.
 
-O token CSRF nasce com a sessão e vai em toda escrita.
-Eu comparo em tempo constante.
-Sessão expirada devolve erro claro pedindo recarregar, não erro misterioso.
+O token CSRF nasce junto com a sessão e vai em toda escrita, e eu comparo em tempo constante.
+Se a sessão expirar, devolvo um erro claro pedindo pra recarregar — nada de erro misterioso que ninguém entende.
 
 ---
 
 ## Assinatura, cotas e o gate que eu codifiquei
 
-Eu decidi: IA só para dev, e só usa depois de assinar.
-Eu codifiquei essa regra no servidor, na porta da API e da voz.
+Aqui eu decidi e não volto atrás: IA só pra dev, e só usa depois de assinar.
+Codifiquei essa regra no servidor, bem na porta da API e da voz.
 Nem cache nem fallback furam o gate.
-Botão escondido não é segurança; regra no servidor é.
+Botão escondido não é segurança, cara; regra no servidor é.
 
 ### Estados da conta
 
@@ -1608,71 +1575,49 @@ stateDiagram-v2
 | Grátis logado | Não | Não | Não | Sim |
 | Pro ativo | Sim, na cota | Sim | Sim, na cota de voz | Sim |
 | Pendente | Não | Não | Não | Sim |
-| Administrador | Sim, sem cota prática | Sim | Sim | Sim |
 
 ### Como eu conto cota
 
 Eu conto geração, não conversa.
-Perguntar para entender é grátis dentro do plano.
-Identidade e recusa também não contam.
-Cache também não conta de novo.
+Perguntar pra entender é grátis dentro do plano, e identidade e recusa também não contam.
+Cache, então, nem se fala: não conta de novo.
 
-A contagem é por usuário, com trava de arquivo para não perder uso em paralelo.
+A contagem é por usuário, com trava de arquivo pra não perder uso quando rola coisa em paralelo.
 O dia vira no fuso de São Paulo, que é o dia real do meu cliente.
-A resposta de geração devolve `cota_restante` quando aplicável.
-Bateu no limite do dia ou da hora, eu devolvo `429` com a rota da assinatura.
+Na resposta de geração eu devolvo `cota_restante` quando dá pra aplicar.
+Bateu no limite do dia ou da hora? Devolvo `429` com a rota da assinatura.
 
-Preço e cota vigentes eu configuro no painel, sem deploy.
-Por isso esta documentação não congela número de preço.
-O que vale é a página de assinatura no momento da contratação.
+Preço e cota vigentes ficam na configuração do produto, sem precisar de deploy pra mexer.
+Por isso esta documentação não congela número de preço: o que vale é a página de assinatura no momento da contratação, tá?
 
-### Ativação manual e automática
+### Como a ativação funciona
 
-Eu tenho os dois caminhos:
+O caminho principal é automático: pagamento confirmado chama meu webhook e ativa o Pro por 30 dias, sem precisar encostar em nada.
 
-- **Automático:** pagamento confirmado chama meu webhook e ativa por 30 dias.
-- **Manual:** eu ativo, renovo, marco pendente, cancelo ou excluo assinante no painel.
-
-Renovação soma 30 dias a partir do maior entre hoje e a validade atual.
-Quem paga adiantado não perde dia já pago.
+E a renovação soma 30 dias a partir do maior entre hoje e a validade atual.
+Ou seja, quem paga adiantado não perde dia já pago.
 Isso é respeito com o cliente, codificado.
 
 ---
 
-## Painel do administrador, aba por aba
+## Por dentro: operação e proteção do estado
 
-Eu fiz o painel para eu operar o organismo inteiro de um lugar só.
-Mesmo login Google meu.
-Outro login recebe `403`.
-Eu organizei em abas porque tela poluída me faz errar.
-Uma parte por vez, simples e elegante, sem cara de IA genérica.
+Algumas decisões de operação que eu faço questão de manter, porque é aqui que produto sério se separa de brinquedo:
 
-| Aba | O que eu controlo nela |
-|---|---|
-| Visão geral | Prompts do dia, usuários gerando, assinantes ativos, receita do mês, estado da IA e do cache |
-| IA e modelos | Estado do serviço e dos perfis W3D 3.4 |
-| Assinatura | Nome, preço, cota e visibilidade do plano; assinantes manuais |
-| Integrações | Credenciais e conexões, sempre write-only |
-| Notificações | E-mail destino, ligas por evento, teste e não lidas |
-| Controle | Pausar a IA, WhatsApp de vendas, limpar cache |
-| Auditoria | Últimas ações e eventos de pagamento |
-
-Detalhes que eu faço questão:
-
-- **Segredo write-only.** A tela mostra só "configurada". Campo vazio mantém o valor atual. Nem eu vejo o segredo de volta.
-- **Pausar a IA não me trava.** Usuário recebe manutenção rápida; eu continuo gerando para testar.
-- **Limpar cache não zera cota.** Cache é performance; cota é contrato. Eu não misturo os dois.
-- **Notificação com teto.** Erro repetido da IA me avisa no máximo uma vez por hora. Alerta que grita demais vira ruído e eu paro de ler.
+- **Segredo write-only.** Segredo nunca volta pra tela: aparece só como "configurada", e campo vazio mantém o valor atual. Nem eu vejo o segredo de volta.
+- **Manutenção responde 503.** Quando a IA tá em manutenção, a API responde `503` com aviso claro, em vez de fingir que tá tudo bem.
+- **Limpar cache não zera cota.** Cache é performance; cota é contrato. Não misturo os dois, de jeito nenhum.
+- **Notificação com teto.** Erro repetido da IA me avisa no máximo uma vez por hora. Alerta que grita demais vira ruído, e aí eu paro de ler — simples assim.
 - **Auditoria sem segredo.** Registro ação e detalhe curto, nunca credencial.
 - **Estado fora da pasta pública.** Planos, assinantes, notificações e auditoria vivem em arquivo protegido, com trava de escrita e permissão restrita.
-- **Retenção limitada.** Guardo as últimas 200 notificações, 200 linhas de auditoria e 500 ids de webhook. Histórico infinito em arquivo é convite para problema.
+- **Retenção limitada.** Guardo as últimas 200 notificações, 200 linhas de auditoria e 500 ids de webhook. Histórico infinito em arquivo é convite pra problema, mano.
 
 ---
 
 ## Segurança: ameaça e mitigação, do meu jeito
 
-Eu penso segurança como lista de ataque e resposta.
-Cada linha abaixo é uma decisão que eu codifiquei.
+Eu penso segurança como lista de ataque e resposta, bem direto.
+Cada linha abaixo é uma decisão que eu codifiquei, não frase bonita pra enfeitar README.
 
 | Ameaça | Como eu mitigo |
 |---|---|
@@ -1687,14 +1632,13 @@ Cada linha abaixo é uma decisão que eu codifiquei.
 | Rajada de automação gastando inferência | Rate limit por IP, cota por usuário e teto por campo |
 | Corpo gigante travando o servidor | Teto de bytes lido antes do parse completo |
 | Webhook falso ativando assinatura | Token próprio em tempo constante e idempotência |
-| Segredo aparecendo em tela ou pacote | Segredo fora da pasta pública e write-only no painel |
+| Segredo aparecendo em tela ou pacote | Segredo fora da pasta pública e write-only, nunca volta pra tela |
 | Erro vazando detalhe interno | Mensagem genérica para o cliente, diagnóstico só para mim |
-| Painel incorporado em página de terceiro | Proteção contra incorporação e CSP no admin |
 | Resposta com sessão guardada em cache | `Cache-Control: no-store` onde há sessão |
 | Tipo de conteúdo adivinhado pelo navegador | `X-Content-Type-Options: nosniff` |
 
-Eu não prometo invencibilidade. Ninguém honesto promete.
-Eu prometo fechado por padrão, aberto só onde deve, e correção rápida quando aparece defeito.
+Não prometo invencibilidade — ninguém honesto promete isso.
+O que eu prometo é fechado por padrão, aberto só onde deve estar aberto, e correção rápida quando aparece defeito.
 
 ---
 
@@ -1702,26 +1646,25 @@ Eu prometo fechado por padrão, aberto só onde deve, e correção rápida quand
 
 ### Cache de prompts
 
-Eu guardo prompt por briefing normalizado e perfil de modelo.
-A chave é hash SHA-256 do briefing com versão do formato.
+Guardo o prompt por briefing normalizado e perfil de modelo, com a chave sendo o hash SHA-256 do briefing junto da versão do formato.
 Validade de 30 dias.
-Só reaproveito o que foi geração de verdade, nunca fallback local.
-Briefing igual, mesmo perfil: resposta pronta, fonte `w3d-cache`, sem gastar cota.
+E só reaproveito o que foi geração de verdade, nunca fallback local.
+Briefing igual, mesmo perfil? Resposta pronta, fonte `w3d-cache`, sem gastar cota.
 
-Eu versiono a chave porque regra muda.
-Quando eu mudo a anatomia do prompt, cache antigo não pode responder pela regra nova.
+Versiono a chave porque a regra muda, né.
+Quando eu mudo a anatomia do prompt, cache antigo não pode sair respondendo pela regra nova.
 
 ### Cache de voz
 
-Frase curta repetida — saudação, prévia, confirmação — eu sirvo pronta.
-Texto até 180 caracteres entra no cache, válido por 30 dias.
-Eu confiro a assinatura do arquivo WAV antes de servir.
-Cache não gasta cota de voz.
+Frase curta repetida — saudação, prévia, confirmação — eu sirvo pronta. Pra que gerar de novo o que já tá pronto, né?
+Texto até 180 caracteres entra no cache e fica válido por 30 dias.
+Antes de servir o arquivo, eu confiro a assinatura do WAV.
+E cache, cara, não gasta cota de voz. Simples assim.
 
 ### Orçamento de tempo
 
-Eu já sofri o defeito contrário: tela desistindo antes da API terminar.
-Eu corrigi com orçamento total.
+Eu já sofri o defeito contrário: a tela desistia antes de a API terminar.
+Aí eu corrigi do jeito certo, com orçamento total.
 
 | Peça | Tempo |
 |---|---:|
@@ -1730,12 +1673,12 @@ Eu corrigi com orçamento total.
 | Tela esperando | até 35 segundos |
 | Aviso "ainda montando" | aos 9 segundos |
 
-Tentativa nova só entra se ainda houver folga real no orçamento.
-Nada de empilhar chamada até estourar a paciência do cliente.
+Tentativa nova só entra se ainda tiver folga de verdade no orçamento.
+Nada de empilhar chamada até estourar a paciência do cliente, né?
 
 ### Rate limit em camadas
 
-Eu separo três coisas que muita gente mistura:
+Eu separo três coisas que muita gente mistura e depois não entende onde errou:
 
 | Camada | Limite real | Para quê |
 |---|---|---|
@@ -1747,32 +1690,28 @@ Eu separo três coisas que muita gente mistura:
 
 Rate limit protege o servidor.
 Cota protege o contrato.
-Misturar os dois pune cliente bom e deixa abusador passar.
+Se eu misturo os dois, puno cliente bom e deixo abusador passar. Não faz sentido.
 
 ---
 
 ## Capacidade e suportabilidade: começou pequeno, nasceu para escalar
 
-Eu vou falar a verdade sem diminuir o tamanho do sonho.
+Vou falar a verdade aqui, sem diminuir o tamanho do sonho.
 
 Hoje o W3D é um projeto inicial.
-Ele roda leve na minha hospedagem.
-Ele ainda não passou por teste de carga com milhares de pessoas ao mesmo tempo.
-Eu não vou inventar um número bonito só para impressionar no README.
+Roda leve na minha hospedagem, ainda não passou por teste de carga com milhares de pessoas ao mesmo tempo, e eu não vou inventar um número bonito só para impressionar no README.
 
-Mas eu também não construí um brinquedo descartável.
-Eu construí a primeira forma de um organismo.
-Pequeno de propósito no começo.
-Ambicioso sem vergonha no desenho.
+Mas também não construí um brinquedo descartável, mano.
+Eu construí a primeira forma de um organismo. Pequeno de propósito no começo, ambicioso sem vergonha no desenho.
 
 A diferença é simples: projeto inicial não é projeto fraco.
-Projeto inicial é projeto que sabe exatamente onde está, o que já aguenta, onde aperta e qual é o próximo degrau quando a demanda chegar.
+Projeto inicial sabe exatamente onde está, o que já aguenta, onde aperta e qual é o próximo degrau quando a demanda chegar.
 Eu codifiquei pensando nisso desde o primeiro dia.
 
 ### O que já protege o W3D hoje
 
-Eu não deixei a porta aberta para a primeira rajada derrubar tudo.
-O que já existe no código vigente:
+Não deixei a porta aberta para a primeira rajada derrubar tudo.
+Olha o que já existe no código vigente:
 
 | Proteção real | Número que eu escolhi | O que ela segura |
 |---|---:|---|
@@ -1790,27 +1729,23 @@ O que já existe no código vigente:
 | Gate de assinatura | Antes de gerar e antes da voz | Só dev assinante consome o cérebro |
 
 Isso não é enfeite.
-Isso é suportabilidade desenhada.
-Cada limite separa uma coisa da outra: abuso de uso legítimo, conversa de geração, cache de trabalho novo, contrato de proteção do servidor.
+É suportabilidade desenhada, cada limite separando uma coisa da outra: abuso de uso legítimo, conversa de geração, cache de trabalho novo, contrato de proteção do servidor.
 
-Eu prefiro um sistema que diz "calma, chegou no teto" do que um sistema que aceita tudo, cai feio e some com o cliente no meio do caminho.
+Eu prefiro um sistema que fala "calma, chegou no teto" do que um que aceita tudo, cai feio e some com o cliente no meio do caminho.
 
 ### Onde aperta de verdade
 
-Eu conheço os gargalos pelo nome.
-Não escondo nenhum.
+Eu conheço os gargalos pelo nome. Não escondo nenhum.
 
 **Primeiro gargalo: a hospedagem atual.**
-Hoje eu rodo em hospedagem compartilhada, leve, barata e suficiente para validar o produto com os primeiros devs.
-Compartilhada quer dizer vizinho, limite de processo e teto que não é meu.
-Para nascer, perfeito.
-Para dominar, é só o primeiro degrau.
+Hoje rodo em hospedagem compartilhada: leve, barata e suficiente para validar o produto com os primeiros devs.
+Compartilhada quer dizer vizinho, limite de processo e um teto que não é meu.
+Para nascer, perfeito. Para dominar, é só o primeiro degrau.
 
 **Segundo gargalo: a inferência.**
-Gerar prompt técnico de verdade custa tempo e custa processamento.
-Por isso eu criei perfis: Turbo para o direto, Swayable para o equilíbrio, Deep para o profundo, Creative para o ousado e Técnico para a engenharia seca.
-Nem todo pedido merece o cérebro no máximo.
-Quem trata tudo igual paga caro e entrega lento.
+Gerar prompt técnico de verdade custa tempo e processamento.
+Por isso criei os perfis: Turbo para o direto, Swayable para o equilíbrio, Deep para o profundo, Creative para o ousado e Técnico para a engenharia seca.
+Nem todo pedido merece o cérebro no máximo, cara. Quem trata tudo igual paga caro e entrega lento.
 
 **Terceiro gargalo: a voz.**
 Ligação é o recurso mais sensível: escuta, transcrição, resposta curta e fala de volta, tudo em tempo real, com interrupção e anti-eco.
@@ -1819,16 +1754,14 @@ Voz é experiência premium, não torneira aberta.
 
 **Quarto gargalo: estado e histórico.**
 Hoje o histórico mora no aparelho do dev, leve e rápido.
-Quando a base crescer, conversa, cota e assinatura pedem banco de verdade, com leitura e escrita pensadas para concorrência.
-Eu sei disso.
-Está no desenho, não é surpresa.
+Quando a base crescer, conversa, cota e assinatura vão pedir banco de verdade, com leitura e escrita pensadas para concorrência.
+Eu sei disso. Está no desenho, não vai ser surpresa.
 
 ### A escada que eu desenhei
 
-Aqui eu falo de visão e projeção.
-Projeção não é medição.
-Meta não é resultado.
-Eu rotulo porque eu respeito quem lê código.
+Aqui eu falo de visão e projeção, tá?
+Projeção não é medição. Meta não é resultado.
+Eu rotulo porque respeito quem lê código.
 
 | Fase | Infraestrutura | O que destrava | Projeção de escala |
 |---|---|---|---|
@@ -1840,8 +1773,8 @@ Eu rotulo porque eu respeito quem lê código.
 | 6. Organismo completo | Web Wild, W3D e Ágile em serviços separados e conectados | Cada órgão escala no seu ritmo | Ecossistema, não só uma IA |
 
 Eu não preciso pular para a fase seis amanhã.
-Eu preciso não construir a fase um de um jeito que impeça a fase seis.
-Foi isso que eu evitei: API própria, camada de orquestração separada, cotas, cache versionado, admin com controle e documentação desde cedo.
+Preciso é não construir a fase um de um jeito que impeça a fase seis.
+Foi isso que eu evitei: API própria, camada de orquestração separada, cotas, cache versionado e documentação desde cedo.
 
 Quando a demanda apertar, eu não reescrevo o produto.
 Eu troco o degrau embaixo dele.
@@ -1850,22 +1783,19 @@ Eu troco o degrau embaixo dele.
 
 Porque o W3D não vende "conversa infinita".
 Ele vende um trabalho específico: sair com prompt objetivo, técnico e funcional para site e sistema.
-Trabalho específico escala melhor que faz-tudo.
-Eu consigo prever custo, medir cota, cachear repetição e recusar o que foge do tema antes de gastar qualquer coisa.
+E trabalho específico escala melhor que faz-tudo, mano. Eu consigo prever custo, medir cota, cachear repetição e recusar o que foge do tema antes de gastar qualquer coisa.
 
 E porque ele não está sozinho.
 A Web Wild traz o cliente.
 O W3D projeta.
 A Ágile opera.
-O admin controla.
 A assinatura financia o crescimento.
-Cada assinante novo paga o próximo degrau da escada.
-É assim que um projeto inicial vira empresa sem depender de milagre.
+Cada assinante novo paga o próximo degrau da escada. É assim que um projeto inicial vira empresa sem depender de milagre.
 
 ### Minha promessa de engenharia
 
-Eu não vou anunciar capacidade que eu não medi.
-Quando eu fizer teste de carga, eu publico o número medido, o método e o gargalo encontrado.
+Não vou anunciar capacidade que eu não medi.
+Quando eu fizer teste de carga, publico o número medido, o método e o gargalo que encontrei.
 Até lá, o que eu afirmo é o que está no código: limites reais, cache real, cotas reais e uma arquitetura que já nasceu separada em camadas.
 
 Começou pequeno de propósito.
@@ -1876,7 +1806,7 @@ E eu vou subir essa escada degrau por degrau, com dev assinante financiando o pr
 
 ## Por que o W3D é um sistema complexo, e não uma chamada solta
 
-Eu faço questão de mostrar isso com código.
+Faço questão de mostrar isso com código.
 Chamada solta é: manda texto, recebe texto.
 O que eu codifiquei tem decisão antes, regra durante e controle depois.
 
@@ -1896,7 +1826,6 @@ As camadas reais, todas no código vigente:
 | Tempo | Orçamento total de 25s somando tentativas |
 | Fallback | Prompt local com o briefing real quando a geração falha |
 | Voz | Ligação com estados, interrupção, anti-eco e cota própria |
-| Admin | Planos, integrações, notificações, pausa e auditoria |
 | Segurança | PKCE, sessão segura, segredo fora da pasta pública |
 
 ### A decisão conversa ou geração, em código
@@ -1921,8 +1850,8 @@ if (!$querPrompt && $rodada < $variante['rodadas']
 ```
 
 Eu conto palavra do pedido e das respostas do cliente.
-Eu respeito o "pode gerar" a qualquer momento.
-Eu limito rodada para conversa não virar interrogatório.
+Respeito o "pode gerar" a qualquer momento.
+E limito a rodada para a conversa não virar interrogatório, né?
 
 ### O contexto persistido, em código
 
@@ -1961,7 +1890,7 @@ $brief = 'PEDIDO DO CLIENTE (prevalece sobre nicho/estilo/cores/objetivo '
 ```
 
 Essa primeira linha é a regra de ouro do meu sistema.
-Ela existe porque eu vi o seletor sequestrar o projeto.
+Ela existe porque eu vi o seletor sequestrar o projeto, cara.
 Hoje quem manda é o texto do dev.
 
 ### O orçamento de tempo, em código
@@ -1975,7 +1904,7 @@ $restante = $wwPrazo - microtime(true);
 $timeout  = max(4, min(14, $restante));
 ```
 
-Eu não deixo tentativa nova nascer sem folga.
+Não deixo tentativa nova nascer sem folga.
 A tela espera 35 segundos e avisa aos 9.
 Cliente nunca fica olhando para o nada sem saber o que está acontecendo.
 
@@ -1993,10 +1922,9 @@ Ele entrega o melhor possível e conta a verdade.
 
 Eu não opero no escuro:
 
-- Painel mostra prompts do dia e usuários gerando.
 - Notificação me avisa de novo assinante e pagamento.
-- Erro da IA me avisa com teto anti-enxurrada.
-- Auditoria registra ação administrativa e evento de pagamento.
+- Erro da IA me avisa, com teto anti-enxurrada.
+- Registro guarda evento de pagamento.
 - Log do servidor guarda diagnóstico sem segredo e sem dado do cliente além do necessário.
 
 Sistema complexo sem observabilidade é caixa-preta.
@@ -2007,7 +1935,7 @@ Eu quero enxergar meu organismo funcionando.
 ## Performance, responsividade e design: como eu testo beleza
 
 Eu defendo que fluidez é parte da beleza.
-Site bonito que trava é site feio no celular do cliente.
+Site bonito que trava é site feio no celular do cliente, ponto.
 
 Regras que eu sigo no front:
 
@@ -2028,7 +1956,7 @@ Responsividade que eu confiro sempre:
 | 768 | Tablet e celular grande: respiro sem desperdício |
 | 1280 | Desktop: índice lateral, menu completo, leitura confortável |
 
-Composer é meu ponto de honra.
+Composer é meu ponto de honra, mano.
 Modelo, voz, ligar e texto sempre dentro da tela.
 Prompt longo com link quebra sem sobrar imagem cortada.
 Barra fixa reserva espaço para não tampar a última mensagem.
@@ -2051,8 +1979,8 @@ Acessibilidade não é favor.
 ## Testes e QA: meu método antes de publicar
 
 Eu construo fora da produção.
-Eu testo como cliente, no celular e no computador.
-Só então eu publico pacote fechado.
+Testo como cliente, no celular e no computador.
+Só então publico pacote fechado.
 Correção vira versão nova. Nada de remendo direto no ar.
 
 ### Matriz que eu rodo a cada versão
@@ -2063,11 +1991,10 @@ Correção vira versão nova. Nada de remendo direto no ar.
 | Login | Entra com Google, persiste entre páginas, sai limpo |
 | W3D texto | Briefing vago conversa, briefing completo gera, fora do tema recusa |
 | Modelos | Troca perfil, escolha persiste, id inválido cai no padrão |
-| Gate | Grátis recebe assinatura necessária; assinante gera; admin livre |
+| Gate | Grátis recebe assinatura necessária; assinante gera |
 | Histórico | Renomear, fixar, copiar, apagar, buscar, restaurar conversa |
 | Voz | Ditado, ligação, interromper, mutar, encerrar, trocar voz |
 | Assinatura | Página mostra plano atual; webhook ativa, pendente e cancela |
-| Admin | Abas, segredo write-only, pausa da IA, notificação, auditoria |
 | Erros | 400, 401, 403, 405, 413, 415, 422, 429 e 503 no formato certo |
 | Visual | 390 e 1280 sem rolagem horizontal, sem texto cortado |
 | Console | Zero erro de JavaScript nas páginas alteradas |
@@ -2097,7 +2024,7 @@ Cada ciclo resolveu um problema real que eu vi usando.
 | Login próprio | Cliente caindo em outro sistema para entrar | OAuth Google com PKCE e sessão no domínio inteiro |
 | Nicho pelo pedido | Seletor padrão trocando o negócio do cliente | Nicho automático e precedência do texto digitado |
 | Conversa antes | Briefing vago virando prompt vazio | Até duas rodadas de pergunta, sem gastar cota |
-| Admin e assinatura | Custo de IA sem controle nem receita | Painel por abas, planos, cotas e webhook |
+| Assinatura | Custo de IA sem controle nem receita | Planos, cotas e webhook |
 | Modelos | Um comportamento só para todo trabalho | Família 3.4 Swayable com cinco perfis |
 | Voz | Digitar briefing longo no celular é ruim | Ditado, ligação, interrupção e opções de voz |
 | Gate de devs | Uso aberto queimando custo sem retorno | Só assinante usa, regra no servidor |
@@ -2105,7 +2032,7 @@ Cada ciclo resolveu um problema real que eu vi usando.
 
 ### Meu roteiro honesto daqui para frente
 
-Sem promessa com data que eu não controlo.
+Sem promessa com data que eu não controlo, tá?
 Na ordem que faz sentido para o produto:
 
 1. Sincronização de histórico por conta, entre aparelhos.
@@ -2123,7 +2050,7 @@ Antes disso, é roteiro. Eu não vendo roteiro como produto.
 
 ### Isso é só uma chamada de API com nome bonito?
 
-Não. A chamada é uma camada entre várias.
+Não, cara. A chamada é uma camada entre várias.
 Antes dela eu decido identidade, tema, conversa, briefing, perfil, cache e cota.
 Depois dela eu reviso, declaro fonte, conto uso e trato falha com fallback.
 É esse conjunto que eu chamo de W3D.
@@ -2131,13 +2058,13 @@ Depois dela eu reviso, declaro fonte, conto uso e trato falha com fallback.
 ### Por que conversa não gasta cota?
 
 Porque conversa melhora o prompt final.
-Cobrar por pergunta faria o dev pular a etapa que evita prompt genérico.
+Cobrar por pergunta faria o dev pular justamente a etapa que evita prompt genérico.
 Eu cobro pela geração, que é onde está o valor e o custo maior.
 
 ### Por que o gate vem antes do cache?
 
 Porque cache não pode virar porta dos fundos.
-Se plano Grátis recebesse prompt do cache, minha regra comercial seria teatro.
+Se o plano Grátis recebesse prompt do cache, minha regra comercial seria teatro.
 Gate primeiro, cache depois. Sempre.
 
 ### O que acontece se a geração falhar no meio?
@@ -2150,7 +2077,7 @@ E eu recebo notificação do erro para corrigir a causa.
 
 Quatro travas: conversa antes quando falta contexto, precedência do pedido digitado, anatomia fixa em nove blocos e revisão interna antes de entregar.
 Genérico ainda pode acontecer se o briefing for pobre e o dev mandar gerar direto.
-Aí a responsabilidade é compartilhada, e eu digo isso na documentação.
+Aí a responsabilidade é compartilhada, e eu digo isso na documentação, sem esconder.
 
 ### O histórico fica onde?
 
@@ -2162,13 +2089,13 @@ Sincronização por conta é o próximo passo do roteiro.
 
 Hoje ela é a superfície oficial do produto, fechada por sessão e assinatura.
 Não é API aberta de terceiros com chave pública.
-Se eu abrir integração externa, eu documento contrato, chave e limites antes.
+Se eu abrir integração externa, documento contrato, chave e limites antes.
 
 ### Como o preço não fica desatualizado na documentação?
 
-Preço e cota moram no meu painel e a página de assinatura lê de lá.
-Documentação que congela preço vira mentira em um mês.
-Eu prefiro apontar para a fonte viva.
+Preço e cota ficam na página de assinatura, que é a fonte viva.
+Documentação que congela preço vira mentira em um mês, mano.
+Eu prefiro apontar para onde o preço está de verdade.
 
 ### Voz grava minha ligação?
 
@@ -2178,7 +2105,7 @@ Controle de microfone é do dev: mutar e encerrar limpam tudo na hora.
 
 ### E se eu mandar segredo no briefing?
 
-Não mande.
+Não manda.
 Senha, chave e dado pessoal de cliente não pertencem a prompt.
 O briefing é cortado em tetos curtos e tratado como texto de projeto, não como cofre.
 
@@ -2190,8 +2117,8 @@ Creative é para quando a marca pede assinatura, não para padrão.
 
 ### O que vocês fazem com erro repetido?
 
-Eu me notifico com teto de um aviso por hora por tipo.
-Auditoria guarda o evento.
+Eu me notifico, com teto de um aviso por hora por tipo.
+O registro guarda o evento.
 Correção vira versão nova, testada antes de publicar.
 
 ---
@@ -2240,7 +2167,7 @@ Sem letra miúda escondida.
 
 ## Checklist do dev antes de gerar
 
-Eu deixo esse checklist porque ele evita retrabalho:
+Deixo esse checklist porque ele evita retrabalho, cara:
 
 - [ ] Nome do negócio e cidade estão no pedido?
 - [ ] O que vende ou atende está claro em uma frase?
@@ -2261,12 +2188,12 @@ Não tem truque que substitua informação real do projeto.
 ## Como eu quero ser lembrado neste repositório
 
 Eu sou o Walysson, de Caxias/MA.
-Eu construí a Web Wild para colocar loja no mapa.
-Eu construí a Ágile para operar a loja depois do site.
-E eu codifiquei o W3D para ser o cérebro que projeta o próximo site.
+Construí a Web Wild para colocar loja no mapa.
+Construí a Ágile para operar a loja depois do site.
+E codifiquei o W3D para ser o cérebro que projeta o próximo site.
 
-Eu não quero parecer grande fingindo.
-Eu quero ser grande construindo, testando e corrigindo.
+Não quero parecer grande fingindo.
+Quero ser grande construindo, testando e corrigindo.
 Este README é a prova escrita do meu método: camada por camada, número por número, sem esconder limite.
 
 **Web Wild cria. Ágile opera. W3D pensa junto.**
