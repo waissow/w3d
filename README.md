@@ -1,6 +1,4 @@
-<!-- Repo: waissow/w3d — vitrine pública explicativa, projeto em destaque do ecossistema Web Wild.
-     Subir junto: banner-w3d.jpg, w3d-docs-desktop.jpg, w3d-docs-mobile.jpg, w3d-docs-api.jpg -->
-<p align="center"><img src="banner-w3d.jpg" alt="W3D 3.4 Swayable — a IA da Web Wild" width="100%"></p>
+<p align="center"><img src="banner-w3d.png" alt="W3D 3.4 Swayable — a IA da Web Wild" width="100%"></p>
 
 # W3D 3.4 Swayable
 
@@ -10,7 +8,7 @@
 
 Cara, o W3D não é só mais um chat com uma caixinha de texto no meio da tela. Eu construí ele como uma **camada de orquestração de IA da Web Wild**: você chega com o briefing do projeto, ele conversa contigo pra fechar o que tá faltando, aplica as regras de engenharia que eu defini pra casa e te devolve um **prompt técnico, objetivo e funcional**. Aí é colar na ferramenta de construção e gerar o site ou sistema. Simples assim — por fora, pelo menos.
 
-Esse repositório aqui é a vitrine do produto. Eu explico como ele funciona, como ele "pensa", a arquitetura, os modelos, a API própria, a voz, a segurança e também os limites. Do jeito que dev gosta de ler, sem enrolação de marketing.
+Aqui eu explico como ele funciona, como ele "pensa", a arquitetura, os modelos, a API própria, a voz, a segurança e também os limites. Do jeito que dev gosta de ler, sem enrolação de marketing.
 
 [![Usar o W3D](https://img.shields.io/badge/webwild.com.br%2Fw3d-usar-ffb300?style=for-the-badge&labelColor=050505)](https://webwild.com.br/w3d)
 [![Documentação](https://img.shields.io/badge/documenta%C3%A7%C3%A3o-para_devs-ff9500?style=for-the-badge&labelColor=050505)](https://webwild.com.br/w3d/documentacao.php)
@@ -66,13 +64,13 @@ Esse repositório aqui é a vitrine do produto. Eu explico como ele funciona, co
 
 ## Demonstração visual
 
-Essa é a documentação viva do produto, no mesmo design system do site: preto quadriculado, lava contida, Inter delicada e muito respiro. Eu faço questão desse respiro, viu. Tela apertada cansa a vista e passa cara de coisa feita às pressas.
+Essa é a documentação viva do produto, no mesmo design system do site: preto quadriculado, lava contida, Inter delicada e muito respiro. Eu faço questão desse respiro, viu. Tela apertada cansa a vista e passa pressa.
 
-<p align="center"><img src="w3d-docs-desktop.jpg" alt="Documentação do W3D no desktop: hero lava, índice lateral e diagrama de arquitetura" width="100%"></p>
+<p align="center"><img src="w3d-docs-desktop.png" alt="Documentação do W3D no desktop: hero lava, índice lateral e diagrama de arquitetura" width="100%"></p>
 
 <p align="center">
-  <img src="w3d-docs-mobile.jpg" alt="Documentação do W3D no celular, com chips de navegação roláveis" width="32%">
-  <img src="w3d-docs-api.jpg" alt="Seção da API própria do W3D na documentação" width="64%">
+  <img src="w3d-docs-mobile.png" alt="Documentação do W3D no celular, com chips de navegação roláveis" width="32%">
+  <img src="w3d-docs-api.png" alt="Seção da API própria do W3D na documentação" width="64%">
 </p>
 
 ---
@@ -265,7 +263,7 @@ Prompt de engenharia, não texto de marketing. A saída é um prompt único, em 
 1. **Stack e entrega** — tecnologia, arquivos e dependências (só as necessárias, nada de encher linguiça).
 2. **Objetivo e conversão** — ação principal, CTA e o caminho que o visitante faz.
 3. **Estrutura e seções** — hero, catálogo com preços, galeria, depoimentos, endereço/horário/mapa, na ordem do briefing.
-4. **Design system** — paleta, tipografia, respiro, glassmorphism contido, nada com cara de template.
+4. **Design system** — paleta, tipografia, respiro, glassmorphism contido e identidade própria.
 5. **Motion** — animação suave e com propósito, fluida até em celular fraco, respeitando `prefers-reduced-motion`.
 6. **Responsividade** — mobile primeiro, sem overflow, alvos de toque confortáveis.
 7. **SEO local e performance** — título, descrição, dados estruturados, imagens otimizadas, carregamento rápido.
@@ -286,7 +284,7 @@ tabela de preços de revisão e galeria de fotos reais.
 Ditar, ligar e interromper falando por cima. O composer tem microfone de ditado (transcrição pt-BR direto pro campo) e o botão **Ligar pra IA**, que abre uma tela de chamada imersiva: escuta contínua, transcrição entrando na conversa e resposta falada com voz neural pt-BR.
 
 - Na ligação, as respostas são **orais e curtas** — no máximo duas frases e uma pergunta, sem listas. Ninguém aguenta ouvir lista sendo lida, né. O prompt gerado vira um resumo falado e o texto completo fica salvo na conversa.
-- **Interação pela voz:** a onda e o orbe reagem à amplitude real do microfone e da fala da IA. Não é animação fake rodando em loop.
+- **Interação pela voz:** a onda e o orbe reagem à amplitude real do microfone e da fala da IA.
 - **Falar por cima interrompe na hora**; e uma guarda anti-eco evita a IA ouvir a própria voz e entrar em parafuso.
 - Mutar, interromper e encerrar limpam microfone e analisadores ao sair. Nada fica aberto esquecido.
 - **Opções de voz:** Calorosa (padrão), Amigável, Suave, Clara e Leve, com prévia curta e escolha salva. Trocou durante a ligação? Ele refala a frase atual na nova voz.
@@ -603,7 +601,7 @@ Eu queria rápido mesmo num servidor modesto. E, cara, sem travar a tela do clie
 
 ## Design system e responsividade
 
-Mesmo corpo, mesma pele. Site, W3D, assinatura e documentação compartilham o mesmo design system: preto com quadriculado sutil, lava amarelo/laranja contida, Inter delicada com títulos leves, muito respiro, logo oficial da Web Wild e ícones SVG de traço fino com microanimação discreta. Nada de emoji, nada de brilho exagerado, nada com cara de template gerado.
+Mesmo corpo, mesma pele. Site, W3D, assinatura e documentação compartilham o mesmo design system: preto com quadriculado sutil, lava amarelo/laranja contida, Inter delicada com títulos leves, muito respiro, logo oficial da Web Wild e ícones SVG de traço fino com microanimação discreta. Sem emoji e sem brilho exagerado.
 
 - **Menu vertical flush** — desce colado na barra horizontal, como continuação dela. Sem tampa, sem vão e sem escurecer a página.
 - **Armadura** — os botões do menu e das Conversas voam e se remontam encaixando, só com `transform` e opacidade.
@@ -1089,7 +1087,7 @@ Fundo #ffffff, texto #0b1526, azul principal #0a6bff,
 azul profundo #0030c9, apoio #eef4ff.
 Fonte Inter local, títulos peso 320, corpo peso 400.
 Espaçamento em múltiplos de 8px. Raios de 16px e 26px.
-Sombra suave, sem brilho exagerado. Nada com cara de template.
+Sombra suave, sem brilho exagerado. Identidade própria, respiro de verdade.
 
 3) LAYOUT E SEÇÕES
 Hero: nome OdontoVida, promessa curta, botão Agendar avaliação.
