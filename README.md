@@ -11,8 +11,8 @@ Cara, o W3D não é só mais um chat com uma caixinha de texto no meio da tela. 
 Aqui eu explico como ele funciona, como ele "pensa", a arquitetura, os modelos, a API própria, a voz, a segurança e também os limites. Do jeito que dev gosta de ler, sem enrolação de marketing.
 
 [![Usar o W3D](https://img.shields.io/badge/webwild.com.br%2Fw3d-usar-a855f7?style=for-the-badge&labelColor=0d0d13)](https://webwild.com.br/w3d)
-[![Documentação](https://img.shields.io/badge/documenta%C3%A7%C3%A3o-para_devs-7c3aed?style=for-the-badge&labelColor=0d0d13)](https://webwild.com.br/w3d/documentacao.php)
-[![Assinatura](https://img.shields.io/badge/assinatura-uso_liberado_ap%C3%B3s_assinar-ff7a00?style=for-the-badge&labelColor=0d0d13)](https://webwild.com.br/w3d/assinatura.php)
+[![Documentação](https://img.shields.io/badge/documenta%C3%A7%C3%A3o-para_devs-7c3aed?style=for-the-badge&labelColor=0d0d13)](https://webwild.com.br/w3d/documentacao)
+[![Assinatura](https://img.shields.io/badge/assinatura-uso_liberado_ap%C3%B3s_assinar-ff7a00?style=for-the-badge&labelColor=0d0d13)](https://webwild.com.br/w3d/assinatura)
 
 > **Status:** produto em operação na Web Wild · **IA só para devs, uso liberado após assinar** · licença proprietária · código-fonte não é público — este repo documenta o produto e a engenharia da camada W3D.
 
@@ -64,13 +64,13 @@ Aqui eu explico como ele funciona, como ele "pensa", a arquitetura, os modelos, 
 
 ## Demonstração visual
 
-Essa é a documentação viva do produto, no mesmo design system do site: preto quadriculado, lava contida, Inter delicada e muito respiro. Eu faço questão desse respiro, viu. Tela apertada cansa a vista e passa pressa.
+Essa é a documentação viva do produto, no mesmo design system do site: preto quadriculado, lava em contraste com o roxo, Montserrat Thin nos títulos e muito respiro. Eu faço questão desse respiro, viu. Tela apertada cansa a vista e passa pressa.
 
-<p align="center"><img src="w3d-docs-desktop.png" alt="Documentação do W3D no desktop: hero lava, índice lateral e diagrama de arquitetura" width="100%"></p>
+<p align="center"><img src="w3d-docs-desktop.jpg" alt="Documentação do W3D no desktop: hero lava, índice lateral e diagrama de arquitetura" width="100%"></p>
 
 <p align="center">
-  <img src="w3d-docs-mobile.png" alt="Documentação do W3D no celular, com chips de navegação roláveis" width="32%">
-  <img src="w3d-docs-api.png" alt="Seção da API própria do W3D na documentação" width="64%">
+  <img src="w3d-docs-mobile.jpg" alt="Documentação do W3D no celular, com chips de navegação roláveis" width="32%">
+  <img src="w3d-docs-api.jpg" alt="Seção da API própria do W3D na documentação" width="64%">
 </p>
 
 ---
@@ -342,7 +342,7 @@ sequenceDiagram
 | `GET /w3d/auth/me.php` | Quem está logado, plano atual e token CSRF | Cookie de sessão (opcional) |
 | `POST /w3d/api.php` | Conversa, geração de prompt e canal de ligação | Sessão + CSRF + assinatura ativa |
 | `POST /w3d/tts.php` | Voz neural da ligação e prévia de voz | Sessão + CSRF + assinatura ativa |
-| `GET /w3d/assinatura.php` | Página pública de planos e checkout | Pública; mostra o plano se logado |
+| `GET /w3d/assinatura` | Página pública de planos e checkout | Pública; mostra o plano se logado |
 | `POST /w3d/webhook-asaas.php` | Ativação automática da assinatura pelo pagamento | Token do webhook no header |
 | `GET /w3d/auth/google` | Início do login Google (OAuth + PKCE) | Pública, com retorno validado |
 
@@ -449,7 +449,7 @@ Vozes aceitas: `calorosa` (padrão), `amigavel`, `suave`, `clara` e `leve`. Valo
 
 ### Assinatura e webhook
 
-A página `/w3d/assinatura.php` mostra os planos vigentes, com preço e cota atualizados, e leva pro checkout. A ativação automática acontece pelo `POST /w3d/webhook-asaas.php`: o provedor de pagamento chama com token próprio no header, a referência externa da cobrança é o e-mail do assinante, e o servidor ativa o plano por 30 dias em pagamento confirmado/recebido, marca pendente em vencido e desliga em estorno ou cancelamento.
+A página `/w3d/assinatura` mostra os planos vigentes, com preço e cota atualizados, e leva pro checkout. A ativação automática acontece pelo `POST /w3d/webhook-asaas.php`: o provedor de pagamento chama com token próprio no header, a referência externa da cobrança é o e-mail do assinante, e o servidor ativa o plano por 30 dias em pagamento confirmado/recebido, marca pendente em vencido e desliga em estorno ou cancelamento.
 
 O processamento é **idempotente** — o mesmo evento entregue duas vezes não duplica assinatura — e cada evento gera notificação e registro de auditoria. Webhook que duplica cobrança é o tipo de bug que eu não quero nem sonhar.
 
@@ -471,7 +471,7 @@ O processamento é **idempotente** — o mesmo evento entregue duas vezes não d
   "ok": false,
   "assinatura_necessaria": true,
   "erro": "O W3D é só para devs e o uso é liberado assim que você assina.",
-  "assinatura": "/w3d/assinatura.php",
+  "assinatura": "/w3d/assinatura",
   "plano": "gratis"
 }
 ```
@@ -501,7 +501,7 @@ if (($planoGate['plano'] ?? 'gratis') === 'gratis') {
         'ok' => false,
         'assinatura_necessaria' => true,
         'erro' => 'O W3D é só para devs e o uso é liberado assim que você assina.',
-        'assinatura' => '/w3d/assinatura.php',
+        'assinatura' => '/w3d/assinatura',
         'plano' => 'gratis',
     ], 403);
 }
@@ -563,7 +563,7 @@ Só para devs. Uso liberado após assinar. Qualquer pessoa pode conhecer a inter
 | Logado, plano Grátis | Conhecer o produto; sem uso da IA | `403 · assinatura_necessaria` |
 | Assinante ativo | Gerar, conversar e ligar, dentro da cota do plano | `200` |
 
-Inferência custa dinheiro de verdade, cara. Então o W3D é sustentado por assinatura: é ela que paga a conta da IA e mantém o produto no ar, sem depender de anúncio nem de vender dado de ninguém. O plano Grátis serve pra conhecer; o Pro libera geração, conversa e ligação, com cota diária de prompts e cota de voz próprias. Preço e cotas vigentes ficam sempre na [página de assinatura](https://webwild.com.br/w3d/assinatura.php) — esta documentação não congela número que pode mudar amanhã.
+Inferência custa dinheiro de verdade, cara. Então o W3D é sustentado por assinatura: é ela que paga a conta da IA e mantém o produto no ar, sem depender de anúncio nem de vender dado de ninguém. O plano Grátis serve pra conhecer; o Pro libera geração, conversa e ligação, com cota diária de prompts e cota de voz próprias. Preço e cotas vigentes ficam sempre na [página de assinatura](https://webwild.com.br/w3d/assinatura) — esta documentação não congela número que pode mudar amanhã.
 
 Pagamento via Pix, cartão ou boleto, sem fidelidade: cancelou, o uso pausa no fim do período pago e a conta volta a só conhecer. A ativação é automática, pelo webhook de pagamento, no mesmo login Google da assinatura.
 
@@ -601,7 +601,7 @@ Eu queria rápido mesmo num servidor modesto. E, cara, sem travar a tela do clie
 
 ## Design system e responsividade
 
-Mesmo corpo, mesma pele. Site, W3D, assinatura e documentação compartilham o mesmo design system: preto com quadriculado sutil, lava amarelo/laranja contida, Inter delicada com títulos leves, muito respiro, logo oficial da Web Wild e ícones SVG de traço fino com microanimação discreta. Sem emoji e sem brilho exagerado.
+Mesmo corpo, mesma pele. Site, W3D, assinatura e documentação compartilham o mesmo design system: preto com quadriculado sutil, lava amarelo/laranja em contraste com o roxo, Montserrat Thin nos títulos com títulos leves, muito respiro, logo oficial da Web Wild e ícones SVG de traço fino com microanimação discreta. Sem emoji e sem brilho exagerado.
 
 - **Menu vertical flush** — desce colado na barra horizontal, como continuação dela. Sem tampa, sem vão e sem escurecer a página.
 - **Armadura** — os botões do menu e das Conversas voam e se remontam encaixando, só com `transform` e opacidade.
@@ -1085,7 +1085,7 @@ Entregar pacote fechado, testado em 390, 768 e 1280.
 2) DESIGN SYSTEM
 Fundo #ffffff, texto #0b1526, azul principal #7c3aed,
 azul profundo #0030c9, apoio #eef4ff.
-Fonte Inter local, títulos peso 320, corpo peso 400.
+Montserrat Thin nos títulos, corpo peso 400.
 Espaçamento em múltiplos de 8px. Raios de 16px e 26px.
 Sombra suave, sem brilho exagerado. Identidade própria, respiro de verdade.
 
@@ -1368,7 +1368,7 @@ const audio = await r.blob(); // audio/wav
 Se der erro de voz, volta em JSON, no mesmo formato da API.
 Nada de o cliente receber página de erro em HTML quando ele tava esperando áudio, né.
 
-### `GET /w3d/assinatura.php` — planos e checkout
+### `GET /w3d/assinatura` — planos e checkout
 
 Página pública, sem mistério.
 Ela mostra plano vigente, preço e cota lidos da configuração do produto — fiz assim pra conseguir mudar preço sem precisar fazer deploy toda vez.
@@ -2382,7 +2382,7 @@ Este README é a prova escrita do meu método: camada por camada, número por n�
 **Web Wild cria. Ágile opera. W3D pensa junto.**
 
 - **Web Wild** — sites para lojas e negócios: [webwild.com.br](https://webwild.com.br)
-- **W3D** — IA para devs: [webwild.com.br/w3d](https://webwild.com.br/w3d) · [documentação](https://webwild.com.br/w3d/documentacao.php) · [assinatura](https://webwild.com.br/w3d/assinatura.php)
+- **W3D** — IA para devs: [webwild.com.br/w3d](https://webwild.com.br/w3d) · [documentação](https://webwild.com.br/w3d/documentacao) · [assinatura](https://webwild.com.br/w3d/assinatura)
 - **Ágile by Web Wild** — agendamento + CRM: [nexcrm.cloud](https://nexcrm.cloud)
 
 <sub>W3D 3.4 Swayable by Web Wild · Caxias/MA · atende todo o Brasil · licença proprietária</sub>
