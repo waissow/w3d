@@ -10,9 +10,9 @@ Cara, o W3D não é só mais um chat com uma caixinha de texto no meio da tela. 
 
 Aqui eu explico como ele funciona, como ele "pensa", a arquitetura, os modelos, a API própria, a voz, a segurança e também os limites. Do jeito que dev gosta de ler, sem enrolação de marketing.
 
-[![Usar o W3D](https://img.shields.io/badge/webwild.com.br%2Fw3d-usar-ffb300?style=for-the-badge&labelColor=050505)](https://webwild.com.br/w3d)
-[![Documentação](https://img.shields.io/badge/documenta%C3%A7%C3%A3o-para_devs-ff9500?style=for-the-badge&labelColor=050505)](https://webwild.com.br/w3d/documentacao.php)
-[![Assinatura](https://img.shields.io/badge/assinatura-uso_liberado_ap%C3%B3s_assinar-ff7a00?style=for-the-badge&labelColor=050505)](https://webwild.com.br/w3d/assinatura.php)
+[![Usar o W3D](https://img.shields.io/badge/webwild.com.br%2Fw3d-usar-a855f7?style=for-the-badge&labelColor=0d0d13)](https://webwild.com.br/w3d)
+[![Documentação](https://img.shields.io/badge/documenta%C3%A7%C3%A3o-para_devs-7c3aed?style=for-the-badge&labelColor=0d0d13)](https://webwild.com.br/w3d/documentacao.php)
+[![Assinatura](https://img.shields.io/badge/assinatura-uso_liberado_ap%C3%B3s_assinar-ff7a00?style=for-the-badge&labelColor=0d0d13)](https://webwild.com.br/w3d/assinatura.php)
 
 > **Status:** produto em operação na Web Wild · **IA só para devs, uso liberado após assinar** · licença proprietária · código-fonte não é público — este repo documenta o produto e a engenharia da camada W3D.
 
@@ -1083,7 +1083,7 @@ Nenhuma dependência externa além da fonte local.
 Entregar pacote fechado, testado em 390, 768 e 1280.
 
 2) DESIGN SYSTEM
-Fundo #ffffff, texto #0b1526, azul principal #0a6bff,
+Fundo #ffffff, texto #0b1526, azul principal #7c3aed,
 azul profundo #0030c9, apoio #eef4ff.
 Fonte Inter local, títulos peso 320, corpo peso 400.
 Espaçamento em múltiplos de 8px. Raios de 16px e 26px.
