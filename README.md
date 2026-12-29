@@ -10,9 +10,9 @@ Cara, o W3D não é só mais um chat com uma caixinha de texto no meio da tela. 
 
 Aqui eu explico como ele funciona, como ele "pensa", a arquitetura, os modelos, a API própria, a voz, a segurança e também os limites. Do jeito que dev gosta de ler, sem enrolação de marketing.
 
-[![Usar o W3D](https://img.shields.io/badge/webwild.com.br%2Fw3d-usar-a855f7?style=for-the-badge&labelColor=0d0d13)](https://webwild.com.br/w3d)
-[![Documentação](https://img.shields.io/badge/documenta%C3%A7%C3%A3o-para_devs-7c3aed?style=for-the-badge&labelColor=0d0d13)](https://webwild.com.br/w3d/documentacao)
-[![Assinatura](https://img.shields.io/badge/assinatura-uso_liberado_ap%C3%B3s_assinar-ff7a00?style=for-the-badge&labelColor=0d0d13)](https://webwild.com.br/w3d/assinatura)
+[![Usar o W3D](https://img.shields.io/badge/webwild.com.br%2Fw3d-usar-e4e4e7?style=for-the-badge&labelColor=0b0b0c)](https://webwild.com.br/w3d)
+[![Documentação](https://img.shields.io/badge/documenta%C3%A7%C3%A3o-para_devs-ffffff?style=for-the-badge&labelColor=0b0b0c)](https://webwild.com.br/w3d/documentacao)
+[![Assinatura](https://img.shields.io/badge/assinatura-uso_liberado_ap%C3%B3s_assinar-ffffff?style=for-the-badge&labelColor=0b0b0c)](https://webwild.com.br/w3d/assinatura)
 
 > **Status:** produto em operação na Web Wild · **IA só para devs, uso liberado após assinar** · licença proprietária · código-fonte não é público — este repo documenta o produto e a engenharia da camada W3D.
 
@@ -64,9 +64,9 @@ Aqui eu explico como ele funciona, como ele "pensa", a arquitetura, os modelos, 
 
 ## Demonstração visual
 
-Essa é a documentação viva do produto, no mesmo design system do site: preto quadriculado, lava em contraste com o roxo, Montserrat Thin nos títulos e muito respiro. Eu faço questão desse respiro, viu. Tela apertada cansa a vista e passa pressa.
+Essa é a documentação viva do produto, no mesmo design system do site: preto e branco, quadriculado sutil, Geist nos títulos e muito respiro. Eu faço questão desse respiro, viu. Tela apertada cansa a vista e passa pressa.
 
-<p align="center"><img src="w3d-docs-desktop.jpg" alt="Documentação do W3D no desktop: hero lava, índice lateral e diagrama de arquitetura" width="100%"></p>
+<p align="center"><img src="w3d-docs-desktop.jpg" alt="Documentação do W3D no desktop: hero preto e branco, índice lateral e diagrama de arquitetura" width="100%"></p>
 
 <p align="center">
   <img src="w3d-docs-mobile.jpg" alt="Documentação do W3D no celular, com chips de navegação roláveis" width="32%">
@@ -601,7 +601,7 @@ Eu queria rápido mesmo num servidor modesto. E, cara, sem travar a tela do clie
 
 ## Design system e responsividade
 
-Mesmo corpo, mesma pele. Site, W3D, assinatura e documentação compartilham o mesmo design system: preto com quadriculado sutil, lava amarelo/laranja em contraste com o roxo, Montserrat Thin nos títulos com títulos leves, muito respiro, logo oficial da Web Wild e ícones SVG de traço fino com microanimação discreta. Sem emoji e sem brilho exagerado.
+Mesmo corpo, mesma pele. Site, W3D, assinatura e documentação compartilham o mesmo design system: preto e branco com quadriculado sutil, Geist nos títulos, muito respiro, logo oficial da Web Wild e ícones SVG de traço fino com microanimação discreta. Sem emoji e sem brilho exagerado.
 
 - **Menu vertical flush** — desce colado na barra horizontal, como continuação dela. Sem tampa, sem vão e sem escurecer a página.
 - **Armadura** — os botões do menu e das Conversas voam e se remontam encaixando, só com `transform` e opacidade.
@@ -1052,7 +1052,7 @@ E a ferramenta que constrói não precisa adivinhar nada.
 | 1. Stack e entrega | Tecnologia, arquivos, dependências só as necessárias | Sem dependência desnecessária, o site nasce leve |
 | 2. Design system | Cores em hex, fonte delicada, escala, espaçamento, raios, sombras | Sem token, cada seção inventa um visual |
 | 3. Layout e seções | Seções numeradas, conteúdo real, CTA de WhatsApp | Ordem de leitura é ordem de venda |
-| 4. Motion e 3D | Lava reagindo ao toque, fallback, reveal, 60fps | Movimento com propósito, nunca enfeite que trava |
+| 4. Motion e 3D | Fundo reagindo ao toque, fallback, reveal, 60fps | Movimento com propósito, nunca enfeite que trava |
 | 5. Responsivo | 390, 768 e 1280, mobile primeiro, toque de 44px | Cliente abre no celular, não no monitor do dev |
 | 6. Performance | LCP abaixo de 2,5s, WebP dimensionado, lazy-load | Site lento perde cliente antes de abrir |
 | 7. Funcional | Links, botões e formulários com estado de erro e sucesso | Botão que não funciona é venda perdida |
@@ -2119,7 +2119,7 @@ Regras que eu sigo no front:
 - Fonte local, sem depender de CDN para o texto aparecer.
 - Ícone SVG de traço fino, sem biblioteca de ícone pesada.
 - Animação só em `transform` e `opacity`, que o aparelho acelera bem.
-- Lava com fallback em CSS quando o aparelho não aguenta o efeito completo.
+- Fundo animado com fallback em CSS quando o aparelho não aguenta o efeito completo.
 - Vídeo de showcase em loop, sem capa, só onde ele vende de verdade.
 - Imagem dimensionada para o tamanho exibido, em formato leve.
 - `prefers-reduced-motion` respeitado: quem pede menos movimento, recebe menos movimento.
